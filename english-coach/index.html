@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Learning English with Tomer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2a44; --ink2:#55607a; --bg:#f4f1ea; --card:#ffffff;
+  --brand:#2b4c9b; --brand2:#3d63c4; --accent:#f2a33a; --good:#2e9e6a; --bad:#d9534f;
+  --line:#e4dfd3; --soft:#eef2fb; --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+#app{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+h1,h2,h3{margin:0 0 8px;line-height:1.2}
+p{margin:0 0 10px;line-height:1.5}
+button{font-family:inherit;cursor:pointer;border:none}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;color:var(--brand)}
+.logo .mark{width:38px;height:38px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:20px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--ink2)}
+.card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 2px 0 var(--line);margin-bottom:14px;border:1px solid var(--line)}
+.hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border:none;box-shadow:0 6px 20px rgba(43,76,155,.25)}
+.hero h1{font-size:26px}
+.hero p{opacity:.92}
+.stats{display:flex;gap:10px;margin-top:12px}
+.stat{flex:1;background:rgba(255,255,255,.15);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;opacity:.9}
+.btn{display:block;width:100%;padding:15px 18px;border-radius:14px;font-size:17px;font-weight:800;background:var(--brand);color:#fff;box-shadow:0 4px 0 #1c3470;transition:transform .05s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1c3470}
+.btn.alt{background:var(--card);color:var(--brand);border:2px solid var(--brand);box-shadow:0 4px 0 var(--line)}
+.btn.accent{background:var(--accent);color:#3b2600;box-shadow:0 4px 0 #c27e1f}
+.btn.small{padding:10px 14px;font-size:15px}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.mt{margin-top:10px}
+.link{background:none;color:var(--ink2);font-weight:700;text-decoration:underline;padding:8px;font-size:14px}
+input{font-family:inherit;width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);font-size:18px;background:#fff;color:var(--ink);outline:none}
+input:focus{border-color:var(--brand2)}
+label{font-weight:700;font-size:14px;color:var(--ink2);display:block;margin:10px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--soft);color:var(--brand);font-weight:800;border-radius:999px;padding:10px 16px;font-size:16px}
+.topic{display:flex;align-items:center;gap:14px;cursor:pointer}
+.topic .ic{width:54px;height:54px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-size:28px;flex:none}
+.topic.locked{opacity:.5;cursor:default}
+.topic h3{font-size:18px;margin:0}
+.topic small{color:var(--ink2);font-weight:600}
+.bar{height:10px;background:var(--soft);border-radius:999px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .4s}
+.lvls{display:flex;gap:6px;margin-top:8px}
+.lvls span{flex:1;height:8px;border-radius:999px;background:var(--soft)}
+.lvls span.on{background:var(--good)}
+.badge{display:inline-block;background:var(--accent);color:#3b2600;font-weight:900;font-size:12px;border-radius:999px;padding:3px 10px;vertical-align:middle}
+.rule table{width:100%;border-collapse:collapse;margin:8px 0}
+.rule td{padding:8px;border-bottom:1px solid var(--line);font-size:16px}
+.rule td:last-child{font-weight:900;color:var(--brand);text-align:right}
+.he{direction:rtl;text-align:right;background:#fff7e8;border-radius:12px;padding:10px 12px;font-size:15px;margin-top:8px}
+details summary{font-weight:800;cursor:pointer;color:var(--brand);list-style:none}
+details summary::-webkit-details-marker{display:none}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800;color:var(--ink2);font-size:14px}
+.progress{height:12px;background:#e6e1d5;border-radius:999px;overflow:hidden;margin-bottom:16px}
+.progress>i{display:block;height:100%;background:var(--good);transition:width .3s}
+.task{font-size:14px;font-weight:800;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.sentence{font-size:24px;font-weight:800;line-height:1.45;margin:6px 0 18px}
+.blank{display:inline-block;min-width:70px;border-bottom:3px solid var(--accent);color:var(--accent);text-align:center}
+.ans{color:var(--good);background:#e5f6ee;border-radius:6px;padding:0 4px}
+.wrongw{color:var(--bad);text-decoration:line-through}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{padding:18px 10px;border-radius:14px;background:#fff;border:2px solid var(--line);font-size:20px;font-weight:800;color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.opt:active{transform:translateY(2px)}
+.opt.right{background:#e5f6ee;border-color:var(--good);color:var(--good)}
+.opt.wrong{background:#fdecea;border-color:var(--bad);color:var(--bad)}
+.fb{border-radius:16px;padding:16px;margin-top:14px;animation:pop .25s ease}
+.fb.ok{background:#e5f6ee;border:2px solid var(--good)}
+.fb.no{background:#fdecea;border:2px solid var(--bad)}
+.fb h3{font-size:20px}
+.fb .full{font-size:18px;font-weight:700;margin:6px 0}
+.fb .why{color:var(--ink2);font-size:15px}
+.speak{background:var(--soft);color:var(--brand);border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;z-index:20;animation:drop .3s ease;max-width:90%;text-align:center}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:19;overflow:hidden}
+.burst span{position:absolute;top:-30px;font-size:26px;animation:fall 1.6s ease-in forwards}
+.big{font-size:56px;text-align:center;margin:6px 0}
+.center{text-align:center}
+.muted{color:var(--ink2);font-size:14px}
+.list{margin:8px 0 0;padding:0;list-style:none}
+.list li{padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.list li:last-child{border:none}
+.err{color:var(--bad);font-weight:700;font-size:14px;margin-top:6px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes drop{from{transform:translate(-50%,-20px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =========================================================
+   SETTINGS — the only part you may want to change
+   ========================================================= */
+const CONFIG = {
+  appName: "Learning English with Tomer",
+  teacherName: "Tomer",
+  // Your WhatsApp number in international format, digits only (e.g. "972501234567").
+  // Leave empty "" and students will choose who to send the report to.
+  teacherWhatsApp: "",
+  roundLength: 10
+};
+
+/* =========================================================
+   STORAGE (progress is saved on the student's own device)
+   ========================================================= */
+const mem = {};
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return k in mem ? mem[k] : d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ mem[k] = v; } }
+};
+const USERS_KEY = "uec_users_v1", LAST_KEY = "uec_last_v1";
+const getUsers = () => store.get(USERS_KEY, {});
+const saveUser = u => { const all = getUsers(); all[u.name.toLowerCase()] = u; store.set(USERS_KEY, all); };
+
+/* =========================================================
+   WAS / WERE CONTENT
+   ========================================================= */
+const BANK = {1:[],2:[],3:[],4:[],5:[]};
+const ITEMS = {};
+function add(lvl, id, s, a, tag, why, extra){
+  const it = Object.assign({id:"ww-"+id, lvl, s, a, tag, why}, extra||{});
+  BANK[lvl].push(it); ITEMS[it.id] = it;
+}
+const PRED = ["at school yesterday.","very tired last night.","happy at the party.","in the garden this morning.","late for the bus.","hungry after the game.","at home on Sunday.","in Eilat last summer.","excited about the trip.","sick last week.","at the beach on Friday.","really good at the game."];
+
+// Level 1 — pronouns
+[["I","was","I → was"],["He","was","he → was"],["She","was","she → was"],
+ ["You","were","you → always were (even when you talk to one person!)"],["We","were","we → were"],["They","were","they → were"]]
+.forEach((p,i)=>PRED.forEach((pr,j)=>add(1,`1-${i}-${j}`,`${p[0]} ___ ${pr}`,p[1],"pronouns",p[2])));
+["cold yesterday.","a great movie.","very windy last night.","hot in August.","a long day."]
+.forEach((pr,j)=>add(1,`1-it-${j}`,`It ___ ${pr}`,"was","pronouns","it → was"));
+
+// Level 2 — names and nouns
+[["My brother","he"],["The teacher","she"],["Dana","she"],["Tom","he"],["My mom","she"],["Our dog","it"],["Grandpa","he"],["The bus driver","he"],
+ ["My friends","they"],["The children","they"],["Dana and Noa","they"],["The students","they"],["My parents","they"],["Our neighbors","they"],["The players","they"]]
+.forEach((p,i)=>{
+  const pl = p[1]==="they", a = pl?"were":"was";
+  PRED.forEach((pr,j)=>add(2,`2-${i}-${j}`,`${p[0]} ___ ${pr}`,a,"nouns",`"${p[0]}" = ${pl?"more than one":"one"} (${p[1]}) → ${a}`));
+});
+[["The movie ___ really funny.","was","The movie = one thing (it) → was"],
+ ["The test ___ very easy.","was","The test = one thing (it) → was"],
+ ["The cookies ___ delicious.","were","The cookies = more than one (they) → were"],
+ ["My shoes ___ wet after the rain.","were","My shoes = more than one (they) → were"],
+ ["The pizza ___ too hot to eat.","was","The pizza = one thing (it) → was"],
+ ["The streets ___ full of cars.","were","The streets = more than one (they) → were"],
+ ["Your answers ___ correct.","were","Your answers = more than one (they) → were"],
+ ["The room ___ dark.","was","The room = one thing (it) → was"],
+ ["The flowers ___ beautiful.","were","The flowers = more than one (they) → were"],
+ ["The water ___ cold.","was","The water = it → was"]]
+.forEach((x,k)=>add(2,`2-t-${k}`,x[0],x[1],"nouns",x[2]));
+
+// Level 3 — negatives, questions, short answers
+const NEG = ["was","were","wasn't","weren't"];
+[["I ___ at school yesterday because I was sick.","wasn't","negatives","I was sick, so I was NOT at school → wasn't"],
+ ["___ you at the party last night?","were","questions","Questions start with Was/Were. you → Were"],
+ ["___ she happy with her test?","was","questions","she → Was she…?"],
+ ["\"Were they at home?\" \"Yes, they ___.\"","were","short answers","Short answer: Yes, they were."],
+ ["\"Was it cold?\" \"No, it ___.\"","wasn't","short answers","Short answer: No, it wasn't."],
+ ["The shops ___ open on Saturday, so we stayed home.","weren't","negatives","They were NOT open → weren't (shops = they)"],
+ ["We ___ late. We were right on time!","weren't","negatives","We were NOT late → weren't"],
+ ["___ your parents angry?","were","questions","your parents = they → Were…?"],
+ ["The movie ___ good. I fell asleep!","wasn't","negatives","It was NOT good → wasn't"],
+ ["\"Were you tired?\" \"Yes, I ___.\"","was","short answers","The question says 'you', but the answer is about 'I' → I was"],
+ ["\"Was Dana at the game?\" \"No, she ___.\"","wasn't","short answers","Short answer: No, she wasn't."],
+ ["Why ___ you late this morning?","were","questions","Why + were + you…?"],
+ ["Where ___ he yesterday?","was","questions","Where + was + he…?"],
+ ["The boys ___ in class. They were in the gym.","weren't","negatives","They were NOT in class → weren't"],
+ ["___ it a good trip?","was","questions","it → Was it…?"],
+ ["My keys ___ in my bag, so I couldn't open the door.","weren't","negatives","The keys were NOT there → weren't (keys = they)"],
+ ["\"Were the kids hungry?\" \"No, they ___.\"","weren't","short answers","Short answer: No, they weren't."],
+ ["How ___ your weekend?","was","questions","your weekend = it → How was…?"],
+ ["What ___ the answer to question 3?","was","questions","the answer = it → What was…?"],
+ ["Who ___ those people at the door?","were","questions","those people = they → Who were…?"],
+ ["I ___ hungry, so I didn't eat lunch.","wasn't","negatives","I was NOT hungry → wasn't"],
+ ["___ we on the same bus?","were","questions","we → Were we…?"]]
+.forEach((x,k)=>add(3,`3-${k}`,x[0],x[1],x[2],x[3],{opts:NEG}));
+
+// Level 4 — tricky subjects
+[["There ___ a lot of people at the concert.","were","there was/were","There were + plural (people)"],
+ ["There ___ a big cake on the table.","was","there was/were","There was + one thing (a cake)"],
+ ["Everyone ___ very quiet in the exam.","was","tricky subjects","everyone / everybody = singular → was"],
+ ["Nobody ___ at home when I called.","was","tricky subjects","nobody = singular → was"],
+ ["My family and I ___ in London last year.","were","tricky subjects","My family and I = we → were"],
+ ["One of my friends ___ sick.","was","tricky subjects","ONE of my friends = one person → was"],
+ ["The news ___ really surprising.","was","tricky subjects","news looks plural but it is singular → was"],
+ ["My jeans ___ too small.","were","tricky subjects","jeans are always plural → were"],
+ ["The police ___ outside the building.","were","tricky subjects","the police = plural → were"],
+ ["Each student ___ ready for the test.","was","tricky subjects","each = one by one → was"],
+ ["Math ___ my favorite subject.","was","tricky subjects","a school subject = it → was"],
+ ["Where ___ you born?","were","tricky subjects","you → were"],
+ ["Where ___ your sister born?","was","tricky subjects","your sister = she → was"],
+ ["My glasses ___ on the table.","were","tricky subjects","glasses are always plural → were"],
+ ["The money ___ in my wallet.","was","tricky subjects","money is uncountable = it → was"],
+ ["The girl with the red shoes ___ my cousin.","was","tricky subjects","The subject is 'the girl' (one) → was"],
+ ["The books on the shelf ___ very old.","were","tricky subjects","The subject is 'the books' (more than one) → were"],
+ ["There ___ some milk in the fridge.","was","there was/were","milk is uncountable → there was"],
+ ["There ___ three cats in the garden.","were","there was/were","three cats = plural → there were"],
+ ["The people at the bus stop ___ angry.","were","tricky subjects","people = plural → were"],
+ ["Somebody ___ at the door.","was","tricky subjects","somebody = singular → was"],
+ ["The teacher and the students ___ in the yard.","were","tricky subjects","A and B = they → were"],
+ ["The furniture ___ new.","was","tricky subjects","furniture is uncountable → was"],
+ ["My scissors ___ in the drawer.","were","tricky subjects","scissors are always plural → were"],
+ ["The box of chocolates ___ on the table.","was","tricky subjects","The subject is 'the box' (one) → was"],
+ ["All the students ___ in class.","were","tricky subjects","all the students = they → were"]]
+.forEach((x,k)=>add(4,`4-${k}`,x[0],x[1],x[2],x[3]));
+
+// Level 5 — past continuous, passive, "If I were"
+[["I ___ watching TV when you called.","was","past continuous","I was + -ing → past continuous"],
+ ["They ___ playing football when it started to rain.","were","past continuous","they were + -ing"],
+ ["What ___ you doing at 8 o'clock last night?","were","past continuous","What were you doing…?"],
+ ["She ___ sleeping when the phone rang.","was","past continuous","she was + -ing"],
+ ["We ___ waiting for the bus for an hour.","were","past continuous","we were + -ing"],
+ ["The windows ___ broken in the storm.","were","passive","the windows (they) were + V3 → passive"],
+ ["This song ___ written in 1985.","was","passive","this song (it) was + V3 → passive"],
+ ["The pyramids ___ built thousands of years ago.","were","passive","the pyramids (they) were + V3"],
+ ["If I ___ you, I would study tonight.","were","if I were","'If I were you…' is the fixed phrase for giving advice",{noFix:true}],
+ ["If she ___ taller, she could reach the shelf.","were","if I were","In 'if' sentences about imaginary situations we use were for everyone",{noFix:true}],
+ ["The kids ___ not listening to the teacher.","were","past continuous","the kids (they) were not + -ing"],
+ ["My phone ___ stolen last week.","was","passive","my phone (it) was + V3"],
+ ["Who ___ you talking to on the phone?","were","past continuous","Who were you talking to?"],
+ ["It ___ raining all morning.","was","past continuous","it was + -ing"],
+ ["The test results ___ sent to the parents.","were","passive","the results (they) were + V3"],
+ ["Our house ___ built by my grandfather.","was","passive","our house (it) was + V3"],
+ ["While we ___ walking home, we saw a fox.","were","past continuous","we were + -ing"],
+ ["Nobody ___ paying attention.","was","past continuous","nobody = singular → was + -ing"],
+ ["The cars ___ made in Japan.","were","passive","the cars (they) were + V3"],
+ ["Everybody ___ dancing at the wedding.","was","past continuous","everybody = singular → was + -ing"],
+ ["My parents ___ born in Haifa.","were","passive","my parents (they) were born"],
+ ["The match ___ cancelled because of the rain.","was","passive","the match (it) was + V3"]]
+.forEach((x,k)=>add(5,`5-${k}`,x[0],x[1],x[2],x[3],x[4]));
+
+const LEVELS = {
+  1:{name:"Starter",  desc:"I, he, she, it, you, we, they", modes:["choice"]},
+  2:{name:"Explorer", desc:"Names and nouns", modes:["choice","choice","type"]},
+  3:{name:"Builder",  desc:"Negatives, questions & short answers", modes:["choice","choice","type"]},
+  4:{name:"Challenger", desc:"Tricky subjects & there was / were", modes:["choice","fix","type"]},
+  5:{name:"Master",   desc:"Past continuous, passive & \"If I were\"", modes:["type","fix","choice"]}
+};
+
+const RULES = {
+  1:`<table><tr><td>I · he · she · it</td><td>was</td></tr><tr><td>you · we · they</td><td>were</td></tr></table>
+     <p class="muted">Remember: <b>you</b> always takes <b>were</b> — even for one person.</p>
+     <div class="he">was ← I, he, she, it (יחיד) &nbsp;·&nbsp; were ← you, we, they (רבים).<br>שימו לב: you תמיד מקבל were!</div>`,
+  2:`<p>Change the noun to a pronoun in your head:</p>
+     <table><tr><td>My brother → he</td><td>was</td></tr><tr><td>The cookies → they</td><td>were</td></tr><tr><td>Dana and Noa → they</td><td>were</td></tr></table>
+     <div class="he">טיפ: החליפו את שם העצם ב-he / she / it או ב-they — וכך תדעו מה לבחור.</div>`,
+  3:`<table><tr><td>Negative</td><td>wasn't / weren't</td></tr><tr><td>Question</td><td>Was she…? Were you…?</td></tr><tr><td>Short answer</td><td>Yes, I was. / No, they weren't.</td></tr></table>
+     <p class="muted">wasn't = was not · weren't = were not</p>
+     <div class="he">בשאלה, was / were עוברים לתחילת המשפט: <span dir="ltr">Were you…?</span></div>`,
+  4:`<table><tr><td>There + one thing / uncountable</td><td>was</td></tr><tr><td>There + plural</td><td>were</td></tr><tr><td>everyone, nobody, each, the news, money</td><td>was</td></tr><tr><td>jeans, glasses, scissors, police, X and I</td><td>were</td></tr></table>
+     <div class="he">מצאו את הנושא האמיתי: <span dir="ltr">One of my friends</span> = אחד → was</div>`,
+  5:`<table><tr><td>was / were + -ing</td><td>past continuous</td></tr><tr><td>was / were + V3</td><td>passive</td></tr><tr><td>If I / she / he…</td><td>were</td></tr></table>
+     <p class="muted">I was watching TV · The song was written in 1985 · If I were you…</p>`
+};
+
+const TOPICS = [
+  {id:"wasWere", title:"Was / Were", icon:"⏳", ready:true},
+  {id:"pastSimple", title:"Past Simple", icon:"🕰️", ready:false},
+  {id:"thereIsAre", title:"There is / There are", icon:"📍", ready:false},
+  {id:"presentSimple", title:"Present Simple", icon:"☀️", ready:false}
+];
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rand = a => a[Math.floor(Math.random()*a.length)];
+const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+function needsCap(s){
+  const i = s.indexOf("___");
+  if(i===0) return true;
+  const before = s.slice(0,i).trimEnd();
+  return /["“]$/.test(before) && before.length<=1; // only when the blank opens the whole sentence
+}
+const cap = w => w.charAt(0).toUpperCase()+w.slice(1);
+const showWord = (it, w) => needsCap(it.s) ? cap(w) : w;
+const SWAP = {"was":"were","were":"was","wasn't":"weren't","weren't":"wasn't"};
+const fill = (it, w, cls) => esc(it.s).replace("___", `<span class="${cls}">${esc(showWord(it,w))}</span>`);
+const plain = (it, w) => it.s.replace("___", showWord(it,w));
+function norm(x){
+  return x.toLowerCase().replace(/[’`´]/g,"'").replace(/[.!?,"]/g,"").trim().replace(/\s+/g," ")
+    .replace(/^was not$/,"wasn't").replace(/^were not$/,"weren't");
+}
+function speak(text){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/___/g,"…"));
+    u.lang = "en-US"; u.rate = 0.9;
+    const v = speechSynthesis.getVoices().find(v=>/^en(-|_)(US|GB)/i.test(v.lang));
+    if(v) u.voice = v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function toast(msg){
+  const t = document.createElement("div"); t.className="toast"; t.textContent=msg;
+  document.body.appendChild(t); setTimeout(()=>t.remove(), 2600);
+}
+function burst(){
+  const b = document.createElement("div"); b.className="burst";
+  for(let i=0;i<24;i++){ const s=document.createElement("span"); s.textContent=rand(["⭐","🎉","✨","🏆"]);
+    s.style.left=Math.random()*100+"%"; s.style.animationDelay=(Math.random()*.5)+"s"; b.appendChild(s); }
+  document.body.appendChild(b); setTimeout(()=>b.remove(), 2400);
+}
+
+/* =========================================================
+   STUDENT PROFILE
+   ========================================================= */
+let USER = null, ROUND = null;
+
+function newUser(name, pin){
+  return {name, pin: pin||"", created: Date.now(), xp:0, days:[], topics:{}};
+}
+function topicData(u, id){
+  if(!u.topics[id]) u.topics[id] = {level:1, points:2, answered:0, correct:0, best:1, levelStats:{}, tagStats:{}, mistakes:{}, rounds:0, last:null};
+  return u.topics[id];
+}
+function markDay(u){
+  const d = today();
+  if(!u.days.includes(d)){ u.days.push(d); if(u.days.length>120) u.days.shift(); }
+}
+function streak(u){
+  let n=0; const d=new Date();
+  for(;;){ const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    if(u.days.includes(k)){ n++; d.setDate(d.getDate()-1); } else if(n===0 && k===today()){ d.setDate(d.getDate()-1); } else break; }
+  return n;
+}
+
+/* =========================================================
+   SCREENS
+   ========================================================= */
+function header(right){
+  return `<div class="top"><div class="logo"><div class="mark">T</div><div>${esc(CONFIG.appName)}</div></div>${right||""}</div>`;
+}
+
+function screenLogin(msg){
+  const users = Object.values(getUsers()).sort((a,b)=>(b.lastActive||0)-(a.lastActive||0));
+  $app.innerHTML = header() + `
+  <div class="card hero"><h1>Hi! 👋</h1><p>Type your username to start practicing.</p></div>
+  ${users.length?`<div class="card"><h3>Who's practicing?</h3><div class="chips">${users.map(u=>`<button class="chip" data-u="${esc(u.name)}">${esc(u.name)}</button>`).join("")}</div></div>`:""}
+  <div class="card">
+    <label for="un">Username</label>
+    <input id="un" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24" placeholder="e.g. noa.k">
+    <label for="pin">PIN <span class="muted">(optional – 4 digits)</span></label>
+    <input id="pin" inputmode="numeric" maxlength="4" placeholder="••••" type="password">
+    ${msg?`<div class="err">${esc(msg)}</div>`:""}
+    <button class="btn mt" id="go">Let's go!</button>
+  </div>`;
+  const un = document.getElementById("un"), pin = document.getElementById("pin");
+  $app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{ un.value=b.dataset.u; pin.focus(); });
+  const go = () => {
+    const name = un.value.trim(), p = pin.value.trim();
+    if(name.length<2) return screenLogin("Please type your username (at least 2 letters).");
+    if(p && !/^\d{4}$/.test(p)) return screenLogin("The PIN must be 4 digits.");
+    const all = getUsers(); let u = all[name.toLowerCase()];
+    if(u){ if(u.pin && u.pin!==p) return screenLogin("Wrong PIN for this username. Try again."); }
+    else { u = newUser(name, p); toast(`Welcome, ${name}! 🎉`); }
+    u.lastActive = Date.now(); saveUser(u); store.set(LAST_KEY, u.name);
+    USER = u; screenHome();
+  };
+  document.getElementById("go").onclick = go;
+  [un,pin].forEach(i=>i.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); }));
+}
+
+function screenHome(){
+  const u = USER, ww = topicData(u,"wasWere");
+  $app.innerHTML = header(`<button class="pill" id="sw">Switch</button>`) + `
+  <div class="card hero">
+    <h1>Hi, ${esc(u.name)}!</h1>
+    <p>What are we practicing today?</p>
+    <div class="stats">
+      <div class="stat"><b>${u.xp}</b><span>XP</span></div>
+      <div class="stat"><b>${streak(u)} 🔥</b><span>day streak</span></div>
+      <div class="stat"><b>${ww.answered?Math.round(100*ww.correct/ww.answered):0}%</b><span>correct</span></div>
+    </div>
+  </div>
+  ${TOPICS.map(t=>{
+    if(!t.ready) return `<div class="card topic locked"><div class="ic">${t.icon}</div><div><h3>${t.title}</h3><small>Coming soon</small></div></div>`;
+    const td = topicData(u,t.id);
+    return `<div class="card topic" data-t="${t.id}"><div class="ic">${t.icon}</div><div style="flex:1">
+      <h3>${t.title} <span class="badge">Level ${td.level}</span></h3><small>${LEVELS[td.level].name} · ${LEVELS[td.level].desc}</small>
+      <div class="lvls">${[1,2,3,4,5].map(l=>`<span class="${l<=td.best?"on":""}"></span>`).join("")}</div></div></div>`;
+  }).join("")}
+  <button class="btn alt" id="rep">📤 Send my progress to ${esc(CONFIG.teacherName)}</button>`;
+  document.getElementById("sw").onclick = ()=>{ USER=null; store.set(LAST_KEY,null); screenLogin(); };
+  document.getElementById("rep").onclick = shareReport;
+  $app.querySelectorAll("[data-t]").forEach(c=>c.onclick=()=>screenTopic(c.dataset.t));
+}
+
+function screenTopic(){
+  const td = topicData(USER,"wasWere"), L = LEVELS[td.level];
+  const nMist = Object.keys(td.mistakes).filter(id=>ITEMS[id]).length;
+  $app.innerHTML = header(`<button class="pill" id="back">← Home</button>`) + `
+  <div class="card">
+    <h2>⏳ Was / Were</h2>
+    <p><span class="badge">Level ${td.level} of 5</span> &nbsp;<b>${L.name}</b></p>
+    <p class="muted">${L.desc}</p>
+    <div class="bar"><i style="width:${Math.round(100*td.points/6)}%"></i></div>
+    <p class="muted mt">${td.level<5?"Keep answering correctly to reach the next level.":"Top level! Keep your skills sharp."}</p>
+  </div>
+  <div class="card rule"><details ${td.rounds===0?"open":""}><summary>📘 Quick rule (tap to open)</summary>${RULES[td.level]}</details></div>
+  <button class="btn accent" id="start">▶ Start practice (${CONFIG.roundLength} questions)</button>
+  ${nMist?`<button class="btn alt mt" id="mist">🔁 Practice my mistakes (${nMist})</button>`:""}`;
+  document.getElementById("back").onclick = screenHome;
+  document.getElementById("start").onclick = ()=>startRound("adaptive");
+  if(nMist) document.getElementById("mist").onclick = ()=>startRound("mistakes");
+}
+
+/* =========================================================
+   ADAPTIVE ROUND
+   ========================================================= */
+function startRound(mode){
+  const td = topicData(USER,"wasWere");
+  const nMist = Object.keys(td.mistakes).filter(id=>ITEMS[id]).length;
+  ROUND = {mode, i:0, total: mode==="mistakes" ? Math.min(nMist, CONFIG.roundLength) : CONFIG.roundLength,
+           correct:0, used:new Set(), wrong:[], startLevel:td.level, cur:null};
+  nextQuestion();
+}
+
+function pickItem(td){
+  const fresh = arr => arr.filter(it=>!ROUND.used.has(it.id));
+  const mist = fresh(Object.keys(td.mistakes).map(id=>ITEMS[id]).filter(Boolean));
+  if(ROUND.mode==="mistakes") return rand(mist);
+  const r = Math.random(); let pool;
+  if(mist.length && r<0.2) pool = mist;
+  else if(td.level>1 && r<0.35) pool = fresh(BANK[td.level-1]);
+  else pool = fresh(BANK[td.level]);
+  if(!pool || !pool.length) pool = fresh(BANK[td.level]);
+  if(!pool.length) pool = BANK[td.level];
+  return rand(pool);
+}
+
+function nextQuestion(){
+  const td = topicData(USER,"wasWere");
+  if(ROUND.i >= ROUND.total) return screenResults();
+  const it = pickItem(td); ROUND.used.add(it.id);
+  let mode = rand(LEVELS[it.lvl].modes);
+  if(mode==="fix" && it.noFix) mode = "choice";
+  const showCorrect = Math.random()<0.5;
+  ROUND.cur = {it, mode, showCorrect, done:false};
+  const pct = Math.round(100*ROUND.i/ROUND.total);
+  const taskText = {choice:"Choose the right word", type:"Type the missing word", fix:"Is this sentence correct?"}[mode];
+
+  let body = "";
+  if(mode==="choice"){
+    const opts = it.opts || ["was","were"];
+    body = `<div class="sentence">${esc(it.s).replace("___",'<span class="blank">?</span>')}</div>
+      <div class="opts">${opts.map(o=>`<button class="opt" data-o="${o}">${esc(showWord(it,o))}</button>`).join("")}</div>`;
+  } else if(mode==="type"){
+    body = `<div class="sentence">${esc(it.s).replace("___",'<span class="blank">?</span>')}</div>
+      <input id="ti" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type here…">
+      <button class="btn mt" id="check">Check</button>`;
+  } else {
+    const w = showCorrect ? it.a : SWAP[it.a];
+    body = `<div class="sentence">${esc(plain(it,w))}</div>
+      <div class="opts"><button class="opt" data-f="1">✓ Correct</button><button class="opt" data-f="0">✗ Wrong</button></div>`;
+  }
+
+  $app.innerHTML = header(`<button class="pill" id="quit">✕</button>`) + `
+    <div class="qhead"><span>Question ${ROUND.i+1} / ${ROUND.total}</span><span>Level ${td.level} · ${LEVELS[td.level].name}</span></div>
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    <div class="card">
+      <div class="row" style="align-items:center;margin-bottom:4px"><div class="task" style="margin:0">${taskText}</div>
+        <div style="flex:none"><button class="speak" id="sp">🔊 Listen</button></div></div>
+      ${body}
+      <div id="fb"></div>
+    </div>`;
+  document.getElementById("quit").onclick = ()=>{ if(confirm("Stop this practice?")) screenTopic(); };
+  document.getElementById("sp").onclick = ()=> speak(mode==="fix" ? plain(it, showCorrect?it.a:SWAP[it.a]) : it.s);
+
+  if(mode==="choice"){
+    $app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{
+      if(ROUND.cur.done) return;
+      const ok = b.dataset.o===it.a;
+      b.classList.add(ok?"right":"wrong");
+      if(!ok) $app.querySelector(`[data-o="${it.a}"]`).classList.add("right");
+      answer(ok, b.dataset.o);
+    });
+  } else if(mode==="type"){
+    const ti = document.getElementById("ti");
+    setTimeout(()=>ti.focus(), 50);
+    const check = ()=>{ if(ROUND.cur.done) return; const v=norm(ti.value); if(!v) return ti.focus(); ti.disabled=true; answer(v===it.a, v); };
+    document.getElementById("check").onclick = check;
+    ti.addEventListener("keydown",e=>{ if(e.key==="Enter") check(); });
+  } else {
+    $app.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{
+      if(ROUND.cur.done) return;
+      const saysCorrect = b.dataset.f==="1";
+      const ok = saysCorrect===showCorrect;
+      b.classList.add(ok?"right":"wrong");
+      answer(ok, saysCorrect?"correct":"wrong");
+    });
+  }
+}
+
+function bump(obj, key, ok){ obj[key] = obj[key]||{seen:0,correct:0}; obj[key].seen++; if(ok) obj[key].correct++; }
+
+function answer(ok, given){
+  const {it, mode, showCorrect} = ROUND.cur; ROUND.cur.done = true;
+  const u = USER, td = topicData(u,"wasWere");
+  td.answered++; if(ok){ td.correct++; ROUND.correct++; u.xp += 10; }
+  bump(td.levelStats, it.lvl, ok); bump(td.tagStats, it.tag, ok);
+  if(!ok) ROUND.wrong.push(it);
+
+  // mistakes bank: a missed sentence must be answered right twice to leave it
+  if(ok && td.mistakes[it.id]){ td.mistakes[it.id]--; if(td.mistakes[it.id]<=0) delete td.mistakes[it.id]; }
+  if(!ok) td.mistakes[it.id] = 2;
+
+  // adaptive level (not in mistakes-only practice)
+  let lvlMsg = "";
+  if(ROUND.mode!=="mistakes"){
+    td.points += ok ? 1 : -2;
+    if(td.points >= 6){
+      if(td.level<5){ td.level++; td.points=2; td.best=Math.max(td.best,td.level); lvlMsg="up"; }
+      else td.points = 6;
+    } else if(td.points < 0){
+      if(td.level>1){ td.level--; td.points=3; lvlMsg="down"; } else td.points = 0;
+    }
+  }
+  markDay(u); u.lastActive = Date.now(); saveUser(u);
+
+  const full = fill(it, it.a, "ans");
+  let extra = "";
+  if(mode==="fix" && !showCorrect) extra = `<p class="why">It should be <b>${esc(showWord(it,it.a))}</b>, not <span class="wrongw">${esc(showWord(it,SWAP[it.a]))}</span>.</p>`;
+  const praise = rand(["Great job!","Excellent!","You got it!","Well done!","Perfect!"]);
+  const fb = document.getElementById("fb");
+  fb.innerHTML = `<div class="fb ${ok?"ok":"no"}">
+    <h3>${ok?"✅ "+praise:"❌ Not quite"}</h3>
+    <div class="full">${full}</div>${extra}
+    <p class="why">💡 ${esc(it.why)}</p>
+    <button class="btn mt" id="next">${ROUND.i+1>=ROUND.total?"See my results":"Next →"}</button></div>`;
+  if(lvlMsg==="up"){ burst(); toast(`🎉 Level up! You reached Level ${td.level}: ${LEVELS[td.level].name}`); }
+  if(lvlMsg==="down"){ toast(`Let's practice Level ${td.level} a little more 💪`); }
+  const nb = document.getElementById("next");
+  nb.onclick = ()=>{ ROUND.i++; nextQuestion(); };
+  nb.scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+function screenResults(){
+  const td = topicData(USER,"wasWere");
+  td.rounds++; td.last = Date.now(); saveUser(USER);
+  const c = ROUND.correct, t = ROUND.total, ratio = c/t;
+  const stars = ratio>=0.9?3:ratio>=0.7?2:ratio>=0.5?1:0;
+  const moved = td.level - ROUND.startLevel;
+  if(stars===3) burst();
+  $app.innerHTML = header() + `
+  <div class="card center">
+    <div class="big">${"⭐".repeat(stars)||"💪"}</div>
+    <h2>${c} / ${t} correct</h2>
+    <p>${stars===3?"Amazing work!":stars===2?"Very good!":stars===1?"Good effort – keep going!":"Practice makes perfect. Try again!"}</p>
+    <p class="muted">+${c*10} XP · ${moved>0?`Moved up to Level ${td.level} 🚀`:moved<0?`Now practicing Level ${td.level}`:`Level ${td.level} · ${LEVELS[td.level].name}`}</p>
+  </div>
+  ${ROUND.wrong.length?`<div class="card"><h3>Remember these:</h3><ul class="list">${ROUND.wrong.map(it=>`<li>${fill(it,it.a,"ans")}</li>`).join("")}</ul></div>`:""}
+  <button class="btn accent" id="again">▶ Practice again</button>
+  <div class="row mt"><button class="btn alt small" id="home">Home</button><button class="btn alt small" id="rep">📤 Send to ${esc(CONFIG.teacherName)}</button></div>`;
+  document.getElementById("again").onclick = ()=>startRound("adaptive");
+  document.getElementById("home").onclick = screenHome;
+  document.getElementById("rep").onclick = shareReport;
+}
+
+/* =========================================================
+   PROGRESS REPORT (sent by the student to the teacher)
+   ========================================================= */
+function reportText(){
+  const u = USER, td = topicData(u,"wasWere");
+  const pct = td.answered ? Math.round(100*td.correct/td.answered) : 0;
+  const weak = Object.entries(td.tagStats).filter(([k,v])=>v.seen>=3 && v.correct/v.seen<0.7).map(([k])=>k);
+  const strong = Object.entries(td.tagStats).filter(([k,v])=>v.seen>=5 && v.correct/v.seen>=0.9).map(([k])=>k);
+  return [
+    `📘 ${CONFIG.appName} – progress report`,
+    `Student: ${u.name}`,
+    `Topic: Was / Were`,
+    `Level: ${td.level}/5 (${LEVELS[td.level].name}) · highest reached: ${td.best}`,
+    `Answered: ${td.answered} · Correct: ${td.correct} (${pct}%)`,
+    `Practice rounds: ${td.rounds} · Practice days: ${u.days.length} · Streak: ${streak(u)}`,
+    strong.length?`Strong: ${strong.join(", ")}`:"",
+    `Needs work: ${weak.length?weak.join(", "):"nothing yet 👍"}`,
+    `Open mistakes: ${Object.keys(td.mistakes).length}`,
+    `Sent: ${new Date().toLocaleString("en-GB")}`
+  ].filter(Boolean).join("\n");
+}
+function shareReport(){
+  const text = reportText();
+  const wa = "https://wa.me/" + (CONFIG.teacherWhatsApp||"") + "?text=" + encodeURIComponent(text);
+  if(navigator.share && !CONFIG.teacherWhatsApp){
+    navigator.share({text}).catch(()=>{});
+  } else {
+    window.open(wa, "_blank");
+  }
+}
+
+/* =========================================================
+   START
+   ========================================================= */
+(function init(){
+  if("speechSynthesis" in window){ try{ speechSynthesis.getVoices(); }catch(e){} }
+  const last = store.get(LAST_KEY, null);
+  const u = last && getUsers()[String(last).toLowerCase()];
+  if(u && !u.pin){ USER = u; screenHome(); } else screenLogin();
+})();
+</script>
+</body>
+</html>
