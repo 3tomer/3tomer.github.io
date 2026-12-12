@@ -111,7 +111,9 @@ const CONFIG = {
   // Your WhatsApp number in international format, digits only (e.g. "972501234567").
   // Leave empty "" and students will choose who to send the report to.
   teacherWhatsApp: "",
-  roundLength: 10
+  roundLength: 10,
+  // Google Sheet web-app URL that collects results for the admin panel ("" = off)
+  dataUrl: ""
 };
 
 /* =========================================================
@@ -125,6 +127,36 @@ const store = {
 const USERS_KEY = "uec_users_v1", LAST_KEY = "uec_last_v1";
 const getUsers = () => store.get(USERS_KEY, {});
 const saveUser = u => { const all = getUsers(); all[u.name.toLowerCase()] = u; store.set(USERS_KEY, all); };
+
+/* ---------- sending results to the teacher's sheet (kept in an outbox if offline) ---------- */
+const OUTBOX_KEY = "uec_outbox_v1";
+function snapshot(u, extra){
+  const td = topicData(u, "wasWere");
+  return Object.assign({
+    student: u.name, topic: "wasWere", levelEnd: td.level, best: td.best,
+    answered: td.answered, answeredCorrect: td.correct, rounds: td.rounds, days: u.days.length,
+    streak: streak(u), xp: u.xp, openMistakes: Object.keys(td.mistakes).length, tagStats: td.tagStats
+  }, extra || {});
+}
+let flushing = false;
+async function flushOutbox(){
+  if(!CONFIG.dataUrl || flushing) return;
+  flushing = true;
+  try{
+    let box = store.get(OUTBOX_KEY, []);
+    while(box.length){
+      await fetch(CONFIG.dataUrl, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(box[0])});
+      box.shift(); store.set(OUTBOX_KEY, box);
+    }
+  }catch(e){ /* offline — try again later */ }
+  flushing = false;
+}
+function sendData(payload){
+  if(!CONFIG.dataUrl) return;
+  const box = store.get(OUTBOX_KEY, []); box.push(payload); if(box.length>200) box.shift();
+  store.set(OUTBOX_KEY, box); flushOutbox();
+}
+window.addEventListener("online", flushOutbox);
 
 /* =========================================================
    WAS / WERE CONTENT
@@ -371,7 +403,7 @@ function screenLogin(msg){
     if(u){ if(u.pin && u.pin!==p) return screenLogin("Wrong PIN for this username. Try again."); }
     else { u = newUser(name, p); toast(`Welcome, ${name}! 🎉`); }
     u.lastActive = Date.now(); saveUser(u); store.set(LAST_KEY, u.name);
-    USER = u; screenHome();
+    USER = u; sendData(snapshot(u, {type:"login"})); screenHome();
   };
   document.getElementById("go").onclick = go;
   [un,pin].forEach(i=>i.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); }));
@@ -554,6 +586,8 @@ function answer(ok, given){
 function screenResults(){
   const td = topicData(USER,"wasWere");
   td.rounds++; td.last = Date.now(); saveUser(USER);
+  sendData(snapshot(USER, {type:"round", mode:ROUND.mode, correct:ROUND.correct, total:ROUND.total, levelStart:ROUND.startLevel,
+    wrong: ROUND.wrong.map(it=>({s:it.s, a:it.a, tag:it.tag}))}));
   const c = ROUND.correct, t = ROUND.total, ratio = c/t;
   const stars = ratio>=0.9?3:ratio>=0.7?2:ratio>=0.5?1:0;
   const moved = td.level - ROUND.startLevel;
@@ -612,6 +646,7 @@ function shareReport(){
   const last = store.get(LAST_KEY, null);
   const u = last && getUsers()[String(last).toLowerCase()];
   if(u && !u.pin){ USER = u; screenHome(); } else screenLogin();
+  flushOutbox();
 })();
 </script>
 </body>
