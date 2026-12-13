@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight 632 – Part III</title>
+<meta name="claude:search" content="An interactive English reading exercise for young learners that continues the Flight 632 story about Jeff and Linda on a night flight from New York to Tel Aviv. Students read the story, tap words to see their Hebrew meaning, then do matching, choose-the-word, true or false and sequencing tasks with instant feedback and a score. Night-sky illustration with a plane above the clouds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--card:light-dark(#f3f8fd,#13243a);--ink:light-dark(#10223a,#eef4fb);--soft:light-dark(#4a5d75,#a9bad0);--night:#0f2a4a;--acc:#ff7a1a;--ok:light-dark(#1f8a4c,#5fd394);--bad:light-dark(#c8392f,#ff8a80);--line:light-dark(#d6e3f0,#24395a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+h2{font-size:26px;margin-bottom:6px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.hint{color:var(--soft);margin:0 0 16px}
+.he{direction:rtl;unicode-bidi:isolate}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--night);color:#fff}
+.hero svg{display:block;width:100%;height:auto;max-height:52vh}
+.hero .t{padding:18px 0 26px}
+.hero h1{font-size:clamp(34px,7vw,50px)}
+.hero p{margin:6px 0 0;color:#c7d8ee}
+.bar{position:sticky;top:0;z-index:5;background:var(--night);color:#fff;border-top:1px solid #24456e}
+.bar .wrap{display:flex;gap:6px;align-items:center;padding-block:8px;overflow-x:auto}
+.bar a{flex:none;color:#fff;text-decoration:none;font-size:14px;padding:6px 11px;border-radius:99px;background:#1b3d66}
+.bar .sc{margin-inline-start:auto;flex:none;font-weight:700;color:var(--acc);font-size:15px}
+</style>
+<header class="hero">
+<svg viewBox="0 0 400 190" role="img" aria-label="A plane flying above the clouds at dawn, with city lights below">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2a4a"/><stop offset=".6" stop-color="#2b4c7e"/><stop offset="1" stop-color="#ff9a52"/></linearGradient></defs>
+<rect width="400" height="190" fill="url(#sky)"/>
+<g fill="#fff"><circle cx="30" cy="20" r="1.3"/><circle cx="80" cy="45" r="1"/><circle cx="130" cy="15" r="1.4"/><circle cx="210" cy="30" r="1"/><circle cx="260" cy="12" r="1.3"/><circle cx="330" cy="38" r="1.1"/><circle cx="372" cy="16" r="1.4"/><circle cx="170" cy="55" r=".9"/><circle cx="300" cy="62" r=".9"/></g>
+<circle cx="340" cy="168" r="22" fill="#ffd27a" opacity=".9"/>
+<g fill="#ffd9a8"><rect x="20" y="172" width="4" height="4"/><rect x="40" y="175" width="3" height="3"/><rect x="62" y="170" width="4" height="4"/><rect x="90" y="176" width="3" height="3"/><rect x="118" y="172" width="4" height="4"/><rect x="250" y="174" width="3" height="3"/><rect x="280" y="171" width="4" height="4"/></g>
+<g fill="#fff" opacity=".92"><ellipse cx="60" cy="150" rx="70" ry="16"/><ellipse cx="130" cy="140" rx="50" ry="14"/><ellipse cx="250" cy="152" rx="80" ry="15"/><ellipse cx="370" cy="145" rx="55" ry="13"/></g>
+<g transform="translate(150 70) rotate(6)">
+<path d="M0 12 Q4 4 18 4 L96 4 Q108 6 110 12 Q108 18 96 18 L18 18 Q4 18 0 12Z" fill="#eef3f8"/>
+<path d="M44 12 L70 -12 L80 -12 L64 12Z" fill="#c9d6e4"/>
+<path d="M50 14 L74 38 L84 38 L66 14Z" fill="#b9c8d8"/>
+<path d="M92 6 L104 -12 L110 -12 L106 10Z" fill="#ff7a1a"/>
+<g fill="#5b7fa8"><circle cx="22" cy="10" r="2"/><circle cx="30" cy="10" r="2"/><circle cx="38" cy="10" r="2"/><circle cx="76" cy="10" r="2"/><circle cx="84" cy="10" r="2"/></g>
+</g>
+</svg>
+<div class="wrap t"><h1>Flight 632 · Part III</h1><p>Jeff and Linda's night flight from New York to Tel Aviv continues</p></div>
+</header>
+<nav class="bar"><div class="wrap"><a href="#story">Story</a><a href="#words">Words</a><a href="#choose">Choose</a><a href="#tf">True / False</a><a href="#order">Order</a><a href="#write">Write</a><span class="sc" id="score">⭐ 0 / 31</span></div></nav>
+
+<style>
+.story p{margin:0 0 14px}
+.story .pp{background:var(--card);border-radius:14px;padding:16px 16px 10px;margin-bottom:14px}
+.w{border:0;background:none;padding:0 2px;border-radius:5px;font-weight:700}
+.w.n{color:var(--acc);border-bottom:2px dotted var(--acc)}
+.w.o{color:inherit;border-bottom:2px dotted var(--soft);font-weight:400}
+.say{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 14px;font-size:15px;min-height:40px}
+.key{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-bottom:14px}
+.key b{color:var(--acc)}
+</style>
+<main>
+<section id="story"><div class="wrap story">
+<h2>1. Read on</h2>
+<div class="key"><span><b>orange</b> = new word</span><span><u>underlined</u> = word from Parts I–II</span><span>Tap a word to see it in Hebrew</span></div>
+<div class="pp" data-p="0"><p>"Oh no! I'm so sorry, Linda!" I say.<br>"It's all right," Linda says. "But my knee is <button class="w n">wet</button>."<br>A <button class="w n" data-k="flight attendant">flight attendant</button> comes to our seats with a <button class="w n">napkin</button>. "Here you are," she says.<br>"Thank you," Linda says.</p><button class="say">🔊 Listen</button></div>
+<div class="pp" data-p="1"><p>It's ten o'clock. Linda is <button class="w n">tired</button>. The flight attendant gives her a <button class="w n">blanket</button>, and Linda sleeps <button class="w o" data-k="beside me">beside me</button>.<br>I look out of the <button class="w n">window</button>. <button class="w o">Above</button> the clouds I can see the <button class="w o">bright</button> stars. "What a <button class="w o">sight</button>!"</p><button class="say">🔊 Listen</button></div>
+<div class="pp" data-p="2"><p>It's six o'clock in the morning.<br>"Good morning, <button class="w o" data-k="ladies and gentlemen">ladies and gentlemen</button>. Please put on your <button class="w n" data-k="seatbelt">seatbelts</button>. We are <button class="w n" data-k="land">landing</button> in Tel Aviv in twenty minutes."<br>Linda opens her eyes. "Where are we?" she asks.<br>I look down. <button class="w n">Below</button> us are the lights of the <button class="w n">airport</button>.<br>"<button class="w o">Welcome</button> to Tel Aviv!" I say.</p><button class="say">🔊 Listen</button></div>
+</div></section>
+
+<style>
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.match div{display:grid;gap:8px}
+.tile{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px;min-height:48px;font-weight:700;text-align:center}
+.tile.sel{border-color:var(--acc)}
+.tile.done{border-color:var(--ok);color:var(--ok);opacity:.6}
+.tile.no{border-color:var(--bad);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.msg{font-weight:700;margin-top:12px;min-height:1.6em}
+</style>
+<section id="words"><div class="wrap">
+<h2>2. New words – match</h2>
+<p class="hint">Tap an English word, then its Hebrew meaning.</p>
+<div class="match"><div id="mEn"></div><div id="mHe" class="he"></div></div>
+<p class="msg" id="mMsg"></p>
+</div></section>
+
+<style>
+.q{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.q p{margin:0 0 10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 18px;min-height:44px;font-weight:700}
+.opt.ok{border-color:var(--ok);background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.blank{display:inline-block;min-width:80px;border-bottom:2px solid var(--soft);text-align:center;font-weight:700;color:var(--ok)}
+</style>
+<section id="choose"><div class="wrap">
+<h2>3. Fill in the correct word</h2>
+<p class="hint">Choose the word that fits the story.</p>
+<div id="chList"></div>
+</div></section>
+
+<section id="tf"><div class="wrap">
+<h2>4. True or false?</h2>
+<p class="hint">Read each sentence. Is it true or false in the story?</p>
+<div id="tfList"></div>
+</div></section>
+
+<style>
+.ord{display:grid;gap:8px}
+.ord button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;text-align:start;display:flex;gap:12px;align-items:center;min-height:52px}
+.ord .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:700}
+.ord button.on .n{background:var(--acc);color:#fff}
+.ord button.ok{border-color:var(--ok)}.ord button.ok .n{background:var(--ok)}
+.ord button.bad{border-color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:99px;padding:10px 20px;font-weight:700;min-height:44px}
+.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+</style>
+<section id="order"><div class="wrap">
+<h2>5. Put the story in order</h2>
+<p class="hint">Tap the sentences from first (1) to last (5).</p>
+<div class="ord" id="ordList"></div>
+<div class="row"><button class="btn" id="ordCheck">Check</button><button class="btn g" id="ordReset">Start again</button></div>
+<p class="msg" id="ordMsg"></p>
+</div></section>
+
+<style>
+textarea{width:100%;min-height:130px;font:16px/1.5 Nunito,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.bank span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:15px}
+.end{background:var(--night);color:#fff;text-align:center;padding:40px 18px}
+.end h2{color:#fff}.end p{color:#c7d8ee;margin:6px 0 0}
+</style>
+<section id="write"><div class="wrap">
+<h2>6. What happens next?</h2>
+<p class="hint">Jeff and Linda are at the airport in Tel Aviv. Write 3 sentences. Use at least 3 words from the list.</p>
+<div class="bank" id="bank"></div>
+<textarea id="txt" placeholder="Linda and Jeff get off the plane…"></textarea>
+<div class="row"><button class="btn" id="copy">Copy my answer</button><span class="msg" id="cMsg" style="margin:0;align-self:center"></span></div>
+</div></section>
+</main>
+<footer class="end"><h2 id="endT">Your score: 0 / 31</h2><p id="endP">Do all the exercises to fill your stars!</p></footer>
+
+<div id="pop" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--night);color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 6px 24px #0005;display:none;gap:12px;align-items:center;z-index:9;max-width:92vw;font-size:18px"></div>
+
+<script>
+{
+const G={'wet':'רטוב','flight attendant':'דייל / דיילת','napkin':'מפית','tired':'עייף','blanket':'שמיכה','window':'חלון','seatbelt':'חגורת בטיחות','land':'לנחות','below':'מתחת','airport':'שדה תעופה','above':'מעל','bright':'בהיר, מאיר','sight':'מראה','beside me':'לידי','ladies and gentlemen':'גבירותי ורבותי','welcome':'ברוכים הבאים'};
+const NEW=['flight attendant','napkin','wet','tired','blanket','window','below','seatbelt','land','airport'];
+const TOTAL=31;let score=0;
+const $=s=>document.getElementById(s);
+const add=n=>{score+=n;$('score').textContent='⭐ '+score+' / '+TOTAL;$('endT').textContent='Your score: '+score+' / '+TOTAL;$('endP').textContent=score===TOTAL?'Perfect! Welcome to Tel Aviv! ✈️':score>=24?'Great flying! Check the ones you missed.':'Keep going – you can do it!'};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+
+const pop=$('pop');let pt;
+document.querySelectorAll('.w').forEach(b=>b.addEventListener('click',()=>{
+ const k=b.dataset.k||b.textContent.toLowerCase();
+ pop.innerHTML='';const e=document.createElement('b');e.textContent=k;const h=document.createElement('span');h.className='he';h.textContent=G[k]||'';
+ pop.append(e,' – ',h);pop.style.display='flex';speak(k);clearTimeout(pt);pt=setTimeout(()=>pop.style.display='none',3500)}));
+document.querySelectorAll('.say').forEach(b=>b.addEventListener('click',()=>speak(b.parentElement.querySelector('p').textContent)));
+
+// match
+let sel=null,matched=0;
+const mEn=$('mEn'),mHe=$('mHe');
+mEn.innerHTML=shuf(NEW).map(w=>`<button class="tile" data-w="${w}">${w}</button>`).join('');
+mHe.innerHTML=shuf(NEW).map(w=>`<button class="tile" data-w="${w}">${G[w]}</button>`).join('');
+mEn.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||t.disabled)return;mEn.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');sel=t;speak(t.dataset.w)});
+mHe.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||t.disabled||!sel)return;
+ if(t.dataset.w===sel.dataset.w){[t,sel].forEach(x=>{x.classList.remove('sel');x.classList.add('done');x.disabled=true});sel=null;matched++;add(1);$('mMsg').textContent=matched===NEW.length?'All 10 words matched! 🎉':''}
+ else{t.classList.add('no');setTimeout(()=>t.classList.remove('no'),400)}});
+
+// choose & true/false
+const CH=[["Linda's knee is ___ .",'wet','went'],['The flight attendant brings a ___ .','napkin','pumpkin'],['Linda is ___ , so she sleeps.','tired','tried'],['Jeff looks out of the ___ .','window','winter'],['The plane is flying ___ the clouds.','above','below'],['The airport is ___ the plane.','below','above'],['"Please put on your ___ ."','seatbelts','seats'],['The plane is ___ in Tel Aviv.','landing','standing'],['At night Linda sleeps under a ___ .','blanket','basket'],['"Where is my knife?" "On the ___ ."','tray','train']];
+const TF=[['Linda is angry with Jeff.',false],['The flight attendant brings a napkin.',true],['At ten o\'clock Linda is tired.',true],['Jeff sleeps under a blanket.',false],['Jeff can see the stars above the clouds.',true],['The plane lands in New York.',false]];
+const esc=s=>s.replace(/"/g,'&quot;');
+$('chList').innerHTML=CH.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0].replace('___','<span class="blank"></span>')}</p><div class="opts">${shuf([q[1],q[2]]).map(o=>`<button class="opt" data-a="${o===q[1]}" data-v="${esc(o)}">${o}</button>`).join('')}</div></div>`).join('');
+$('tfList').innerHTML=TF.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0]}</p><div class="opts"><button class="opt" data-a="${q[1]}">True</button><button class="opt" data-a="${!q[1]}">False</button></div></div>`).join('');
+const mc=e=>{const b=e.target.closest('.opt');if(!b)return;const q=b.closest('.q');if(q.dataset.done)return;
+ if(b.dataset.a==='true'){q.dataset.done=1;b.classList.add('ok');q.querySelectorAll('.opt').forEach(x=>x.disabled=true);const bl=q.querySelector('.blank');if(bl)bl.textContent=b.dataset.v;if(!q.dataset.miss)add(1)}
+ else{q.dataset.miss=1;b.classList.add('bad');b.disabled=true}};
+$('chList').addEventListener('click',mc);$('tfList').addEventListener('click',mc);
+
+// order
+const ORD=["The coffee spills on Linda's knee.",'A flight attendant brings a napkin.','Linda sleeps under a blanket.','Jeff sees the stars from the window.','The plane lands in Tel Aviv.'];
+let picks=[],ordDone=false;
+const drawOrd=()=>{$('ordList').innerHTML=shufO.map(i=>{const p=picks.indexOf(i);return `<button data-i="${i}" class="${p>-1?'on':''}"><span class="n">${p>-1?p+1:''}</span><span>${ORD[i]}</span></button>`}).join('')};
+const shufO=shuf([0,1,2,3,4]);drawOrd();
+$('ordList').addEventListener('click',e=>{if(ordDone)return;const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;const p=picks.indexOf(i);if(p>-1)picks=picks.slice(0,p);else picks.push(i);drawOrd();$('ordMsg').textContent=''});
+$('ordReset').addEventListener('click',()=>{if(ordDone)return;picks=[];drawOrd();$('ordMsg').textContent=''});
+$('ordCheck').addEventListener('click',()=>{if(ordDone)return;if(picks.length<5){$('ordMsg').textContent='Number all 5 sentences first.';return}
+ let r=0;$('ordList').querySelectorAll('button').forEach(b=>{const i=+b.dataset.i;const ok=picks.indexOf(i)===i;if(ok)r++;b.classList.add(ok?'ok':'bad')});
+ ordDone=true;add(r);$('ordMsg').textContent=r===5?'Perfect order! ✈️':r+' of 5 in the right place.'});
+
+// write
+$('bank').innerHTML=NEW.concat(['passport','suitcase','taxi']).map(w=>`<span>${w}</span>`).join('');
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('txt').value);$('cMsg').textContent='Copied – send it to your teacher!'}catch(e){$('cMsg').textContent='Select the text and copy it.'}});
+}
+</script>
+</body>
+</html>
