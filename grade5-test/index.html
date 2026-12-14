@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English test practice – grade 5</title>
+<meta name="claude:search" content="An interactive practice page for a grade 5 English test with four parts: reading a short story with questions, have or has, prepositions of place with cat-and-box pictures, and there is or there are with a picture of a room and a sentence builder. Each part opens with a short rules box in Hebrew, then tap-to-answer exercises with instant feedback and a score.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15122b);--card:light-dark(#f6f4ff,#211d3d);--ink:light-dark(#241f4a,#f1efff);--soft:light-dark(#5d5884,#b7b2dc);--pur:#6d4fd1;--c1:#3b8fe0;--c2:#e2508f;--c3:#2aa876;--c4:#f08a24;--ok:light-dark(#1f8a4c,#5fd394);--bad:light-dark(#c8392f,#ff8a80);--line:light-dark(#e1dcf5,#36305e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.he{direction:rtl;unicode-bidi:isolate;font-family:Rubik,Nunito,sans-serif}
+.en{direction:ltr;unicode-bidi:isolate;font-family:Nunito,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--pur);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--pur);color:#fff;padding:24px 0 20px}
+.top h1{font-size:clamp(32px,7vw,48px)}.top p{margin:6px 0 0;color:#e2dafc}
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.parts a{display:block;text-decoration:none;color:#fff;border-radius:14px;padding:10px;text-align:center;font-weight:800;font-size:15px;line-height:1.2}
+.parts a span{display:block;font-size:26px;font-family:Fredoka,sans-serif}
+@media(max-width:480px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bar{position:sticky;top:0;z-index:5;background:var(--pur);color:#fff;padding:8px 0;border-top:1px solid #8a70e0}
+.bar .wrap{display:flex;align-items:center;gap:10px}
+.track{flex:1;height:10px;border-radius:9px;background:#8a70e0;overflow:hidden}.track i{display:block;height:100%;width:0;background:#ffd84d;transition:width .4s}
+.bar b{flex:none;color:#ffd84d}
+</style>
+<header class="top"><div class="wrap">
+<h1>English Test Practice</h1><p class="he">תרגול למבחן באנגלית – כיתה ה'</p>
+<div class="parts">
+<a href="#read" style="background:var(--c1)"><span>1</span>Read the story</a>
+<a href="#have" style="background:var(--c2)"><span>2</span>have / has</a>
+<a href="#prep" style="background:var(--c3)"><span>3</span>in, on, under…</a>
+<a href="#there" style="background:var(--c4)"><span>4</span>There is / are</a>
+</div></div></header>
+<div class="bar"><div class="wrap"><div class="track"><i id="trk"></i></div><b id="score">⭐ 0 / 38</b></div></div>
+
+<style>
+h2{font-size:28px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+h2 .num{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:22px}
+.rules{border-radius:16px;padding:16px 18px;margin-bottom:22px;border:2px solid var(--k);background:color-mix(in srgb,var(--k) 9%,var(--bg))}
+.rules h3{font-size:19px;margin-bottom:8px;color:var(--k)}
+.rules p,.rules li{margin:0 0 8px}.rules ul{margin:0;padding-inline-start:20px}
+.ex{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:1px 8px;margin:2px 0}
+.ex b{color:var(--k)}
+.task{font-weight:800;margin:0 0 10px}
+.q{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px}.q p{margin:0 0 10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 18px;min-height:44px;font-weight:800}
+.opt.ok{border-color:var(--ok);background:var(--ok);color:#fff}.opt.bad{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.blank{display:inline-block;min-width:60px;border-bottom:2px solid var(--soft);text-align:center;font-weight:800;color:var(--ok)}
+.msg{font-weight:800;margin-top:10px;min-height:1.6em}
+.say{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 14px;font-size:15px;min-height:40px}
+</style>
+<main>
+
+<section id="read" style="--k:var(--c1)"><div class="wrap">
+<h2><span class="num" style="background:var(--c1)">1</span>Read the story</h2>
+<div class="rules"><h3 class="he">💡 איך עונים על שאלות הבנת הנקרא?</h3>
+<ul class="he">
+<li>קוראים את כל הסיפור פעם אחת, בלי לעצור על מילים שלא מכירים.</li>
+<li>קוראים את השאלה ומסמנים את <b>מילת השאלה</b>:<br><span class="ex en"><b>Who</b> = מי</span> <span class="ex en"><b>What</b> = מה</span> <span class="ex en"><b>Where</b> = איפה</span> <span class="ex en"><b>How old</b> = בן כמה</span> <span class="ex en"><b>How many</b> = כמה</span></li>
+<li>מחפשים בסיפור מילה מהשאלה – התשובה בדרך כלל באותו משפט.</li>
+<li>קוראים את כל התשובות לפני שבוחרים!</li>
+</ul></div>
+<style>
+.story{background:var(--card);border-radius:16px;padding:16px 18px;margin-bottom:18px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:start}
+.story p{margin:0 0 10px}
+@media(max-width:520px){.story{grid-template-columns:minmax(0,1fr)}.story svg{max-width:130px}}
+</style>
+<div class="story">
+<svg viewBox="0 0 110 120" aria-label="Dana with her cat"><circle cx="55" cy="38" r="22" fill="#f2c9a0"/><path d="M33 36q0-26 22-26t22 26q-6-12-22-12t-22 12Z" fill="#7a4a2a"/><path d="M33 36q-6 30 4 40M77 36q6 30-4 40" stroke="#7a4a2a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="47" cy="40" r="2.5" fill="#241f4a"/><circle cx="63" cy="40" r="2.5" fill="#241f4a"/><path d="M48 49q7 6 14 0" stroke="#241f4a" stroke-width="2" fill="none"/><path d="M28 120q0-52 27-52t27 52Z" fill="#e2508f"/><g transform="translate(80 104)"><ellipse rx="14" ry="9" fill="#f08a24"/><circle cx="10" cy="-9" r="8" fill="#f08a24"/><path d="M4-15l2-8 5 6M12-16l4-7 2 8" fill="#f08a24"/></g></svg>
+<div><h3 style="margin-bottom:8px">My Room</h3>
+<p id="storyTxt">Hi! My name is Dana. I am ten years old. I have a little brother. His name is Tom. Tom has a big dog. The dog's name is Max. This is my room. There is a bed, a desk and a chair in my room. There are two windows. I have a cat. Her name is Lucy. Lucy is always on my bed. Max likes my room too. He sleeps under the desk! My books are in a box next to the bed. I love my room!</p>
+<button class="say" data-say="storyTxt">🔊 Listen</button></div></div>
+<p class="task">Choose the correct answer.</p>
+<div id="rdList"></div>
+</div></section>
+
+<section id="have" style="--k:var(--c2)"><div class="wrap">
+<h2><span class="num" style="background:var(--c2)">2</span>have / has</h2>
+<div class="rules"><h3 class="he">💡 החוק: have או has?</h3>
+<p class="he"><b>have</b> ו-<b>has</b> שתיהן אומרות "יש ל…". בוחרים לפי <b>מי</b> שבא לפני:</p>
+<style>.hh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:8px 0}.hh div{background:var(--bg);border-radius:12px;padding:10px 12px;border:1px solid var(--line)}.hh .big{font:600 26px Fredoka,sans-serif;color:var(--c2)}</style>
+<div class="hh en"><div><div class="big">have</div>I, you, we, they<br><span style="color:var(--soft)">Dana and Tom, my parents</span><br><span class="ex">I <b>have</b> a cat.</span></div><div><div class="big">has</div>he, she, it<br><span style="color:var(--soft)">Dana, Tom, the dog</span><br><span class="ex">She <b>has</b> a dog.</span></div></div>
+<p class="he">🔑 טיפ: אם אפשר להחליף את הנושא ב-<span class="en">he / she / it</span> (אחד, לא אני ולא אתה) ← <b class="en">has</b>.</p>
+</div>
+<p class="task">Choose have or has.</p>
+<div id="hvList"></div>
+</div></section>
+
+<section id="prep" style="--k:var(--c3)"><div class="wrap">
+<h2><span class="num" style="background:var(--c3)">3</span>Prepositions of Place</h2>
+<div class="rules"><h3 class="he">💡 מילות יחס – איפה החתול?</h3>
+<p class="he">מילות יחס אומרות לנו <b>איפה</b> משהו נמצא. תסתכלו על החתול והקופסה:</p>
+<style>.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.pgrid div{background:var(--bg);border-radius:12px;border:1px solid var(--line);padding:6px 8px 8px;text-align:center}.pgrid svg{display:block;width:100%;height:auto}.pgrid b{display:block;font:600 19px Fredoka,sans-serif;color:var(--c3)}</style>
+<div class="pgrid" id="pGrid"></div>
+<p class="he" style="margin-top:10px">⚠️ שימו לב: <span class="en"><b>between</b></span> = בין <b>שני</b> דברים. <span class="en"><b>in front of</b></span> ו-<span class="en"><b>next to</b></span> הן כמה מילים ביחד.</p>
+</div>
+<p class="task">Look at the picture. Where is the cat?</p>
+<style>.pq{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}.pq svg{width:100%;height:auto;background:var(--bg);border-radius:10px}@media(max-width:480px){.pq{grid-template-columns:120px minmax(0,1fr)}}</style>
+<div id="prList"></div>
+</div></section>
+
+<section id="there" style="--k:var(--c4)"><div class="wrap">
+<h2><span class="num" style="background:var(--c4)">4</span>There is / There are</h2>
+<div class="rules"><h3 class="he">💡 החוק: There is או There are?</h3>
+<p class="he">שתיהן אומרות "יש" (משהו נמצא במקום). בוחרים לפי <b>כמה</b>:</p>
+<div class="hh en"><div><div class="big" style="color:var(--c4)">There is</div>one thing (1) 🍎<br><span class="ex">There <b>is</b> a cat.</span><br><span class="ex">There <b>is</b> an apple.</span></div><div><div class="big" style="color:var(--c4)">There are</div>many things (2, 3…) 🍎🍎🍎<br><span class="ex">There <b>are</b> two cats.</span><br><span class="ex">There <b>are</b> books.</span></div></div>
+<p class="he">✏️ איך כותבים משפט שמתאר תמונה? שלושה חלקים לפי הסדר:</p>
+<div class="en" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:800"><span class="ex" style="background:#fde7d2;color:#9a4a00">There is / There are</span> + <span class="ex" style="background:#dbeefe;color:#1d5fa3">what? (a ball / two books)</span> + <span class="ex" style="background:#d6f3e6;color:#16704c">where? (under the table)</span></div>
+<p style="margin:8px 0 0"><span class="ex en">There is a ball under the table.</span></p>
+</div>
+
+<p class="task">A. Choose is or are.</p>
+<div id="tiList"></div>
+
+<p class="task" style="margin-top:26px">B. Look at the room. Build the sentences.</p>
+<div style="background:var(--card);border-radius:16px;padding:10px;margin-bottom:14px">
+<svg id="room" viewBox="0 0 400 220" role="img" aria-label="A room with a cat on the bed, a box next to the bed, two books on the table and a ball under the table" style="display:block;width:100%;height:auto">
+<rect width="400" height="220" fill="#fff4dc"/><rect y="180" width="400" height="40" fill="#e8c9a0"/>
+<rect x="160" y="30" width="80" height="60" fill="#bfe6ff" stroke="#8a70e0" stroke-width="5"/><path d="M200 30V90M160 60H240" stroke="#8a70e0" stroke-width="3"/>
+<rect x="20" y="120" width="130" height="50" rx="6" fill="#6d4fd1"/><rect x="20" y="96" width="16" height="84" rx="4" fill="#4a3399"/><rect x="40" y="110" width="40" height="16" rx="8" fill="#fff"/><path d="M26 170v12M144 170v12" stroke="#4a3399" stroke-width="6"/>
+<g transform="translate(110 112)"><ellipse rx="18" ry="11" fill="#f08a24"/><circle cx="14" cy="-11" r="9" fill="#f08a24"/><path d="M7-18l2-9 5 6M16-19l4-8 2 9" fill="#f08a24"/><path d="M-18 0q-12-6-6-18" stroke="#f08a24" stroke-width="4" fill="none"/></g>
+<rect x="160" y="140" width="40" height="40" fill="#c98a4b"/><path d="M160 152h40" stroke="#8b5a2b" stroke-width="2"/>
+<rect x="250" y="112" width="130" height="10" fill="#8b5a2b"/><path d="M258 122v58M372 122v58" stroke="#8b5a2b" stroke-width="8"/>
+<rect x="276" y="98" width="34" height="14" fill="#e2508f"/><rect x="280" y="86" width="30" height="12" fill="#3b8fe0"/>
+<circle cx="315" cy="168" r="12" fill="#2aa876"/><path d="M303 168h24M315 156v24" stroke="#fff" stroke-width="2"/>
+</svg></div>
+<style>
+.bld{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.ans{min-height:52px;border:2px dashed var(--line);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;background:var(--bg)}
+.pool{display:flex;flex-wrap:wrap;gap:6px}
+.wd{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 12px;min-height:42px;font-weight:800}
+.ans .wd{border-color:var(--c4)}
+.bld.ok .ans{border:2px solid var(--ok)}.bld.no .ans{border-color:var(--bad)}
+.bld .row{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.btn{border:0;background:var(--pur);color:#fff;border-radius:99px;padding:9px 18px;font-weight:800;min-height:44px}
+</style>
+<div id="bdList"></div>
+
+<p class="task" style="margin-top:26px">C. Write! Write 3 more sentences about the room. Use There is / There are and in, on, under, next to…</p>
+<textarea id="txt" style="width:100%;min-height:120px;font:16px/1.5 Nunito,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)" placeholder="There is a window…"></textarea>
+<div style="display:flex;gap:10px;align-items:center;margin-top:10px"><button class="btn" id="copy">Copy my answer</button><span id="cMsg" style="font-weight:800"></span></div>
+</div></section>
+</main>
+
+<style>.end{background:var(--pur);color:#fff;text-align:center;padding:40px 18px}.end p{color:#e2dafc;margin:6px 0 0}</style>
+<footer class="end"><h2 id="endT" style="justify-content:center">Your score: 0 / 38</h2><p id="endP">Answer all the questions to see your result.</p></footer>
+
+<script>
+{
+const TOTAL=38;let score=0;const $=s=>document.getElementById(s);
+const add=n=>{score+=n;$('score').textContent='⭐ '+score+' / '+TOTAL;$('trk').style.width=(score/TOTAL*100)+'%';$('endT').textContent='Your score: '+score+' / '+TOTAL;$('endP').textContent=score===TOTAL?'Perfect! You are ready for the test! 🏆':score>=30?'Very good! Look again at the ones you missed.':'Good try! Read the rules again and practise.'};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+document.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>speak($(b.dataset.say).textContent)));
+
+// generic multiple choice: q = [text with ___ or question, correct, ...wrong], fill = put answer in blank
+const mcHTML=(q,i,pre='')=>`<div class="q">${pre}<p>${i+1}. ${q[0].replace('___','<span class="blank"></span>')}</p><div class="opts">${shuf(q.slice(1).map((o,j)=>[o,j===0])).map(o=>`<button class="opt" data-a="${o[1]}">${o[0]}</button>`).join('')}</div></div>`;
+const mc=e=>{const b=e.target.closest('.opt');if(!b)return;const g=b.parentElement,q=b.closest('.q');if(g.dataset.done)return;
+ if(b.dataset.a==='true'){g.dataset.done=1;b.classList.add('ok');g.querySelectorAll('.opt').forEach(x=>x.disabled=true);const bl=q.querySelector('.blank');if(bl){bl.textContent=b.textContent;speak(q.querySelector('p').textContent.replace(/^\d+\.\s*/,''))}if(!g.dataset.miss)add(1)}
+ else{g.dataset.miss=1;b.classList.add('bad');b.disabled=true}};
+
+// 1 reading
+const RD=[['How old is Dana?','ten','eleven','nine'],['Who has a dog?','Tom','Dana','Lucy'],['What is the dog\'s name?','Max','Lucy','Tom'],['Where is Lucy?','on the bed','under the desk','in the box'],['Where does Max sleep?','under the desk','on the bed','next to the window'],['How many windows are there in Dana\'s room?','two','one','three'],['Where are Dana\'s books?','in a box','on the desk','under the bed']];
+$('rdList').innerHTML=RD.map((q,i)=>mcHTML(q,i)).join('');$('rdList').addEventListener('click',mc);
+
+// 2 have/has
+const HV=[['I ___ a red bike.','have','has'],['She ___ two sisters.','has','have'],['We ___ English today.','have','has'],['Tom ___ a big dog.','has','have'],['They ___ a new car.','have','has'],['The cat ___ green eyes.','has','have'],['You ___ a nice bag.','have','has'],['My mother ___ a blue phone.','has','have'],['Dana and Ron ___ a ball.','have','has'],['It ___ a long tail.','has','have']];
+$('hvList').innerHTML=HV.map((q,i)=>mcHTML(q,i)).join('');$('hvList').addEventListener('click',mc);
+
+// 3 prepositions – pictures
+const cat=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-18 0q-14-4-8-20" stroke="#f08a24" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse rx="19" ry="12" fill="#f08a24"/><circle cx="15" cy="-12" r="10" fill="#f08a24"/><path d="M7-19l2-10 6 7M17-20l5-9 2 10" fill="#f08a24"/><circle cx="13" cy="-13" r="1.6" fill="#241f4a"/><circle cx="20" cy="-13" r="1.6" fill="#241f4a"/></g>`;
+const box=(x,y,w=80,h=56,open)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#c98a4b"/><path d="M${x} ${y+12}h${w}" stroke="#8b5a2b" stroke-width="2"/>${open?`<path d="M${x} ${y}l-14-14M${x+w} ${y}l14-14" stroke="#c98a4b" stroke-width="6" stroke-linecap="round"/>`:''}`;
+const table=`<rect x="36" y="56" width="128" height="9" fill="#8b5a2b"/><path d="M44 65v50M156 65v50" stroke="#8b5a2b" stroke-width="7"/>`;
+const floor='<rect y="115" width="200" height="15" fill="#e8dcc6"/>';
+const SC={'in':floor+cat(100,64)+box(60,60,80,56,true),'on':floor+box(60,60)+cat(98,48),'under':floor+table+cat(98,103),'in front of':floor+box(60,34,80,70)+cat(100,108),'behind':floor+cat(132,62)+box(50,56,84,60),'next to':floor+box(24,60)+cat(150,103),'between':floor+box(8,62,50,54)+box(142,62,50,54)+cat(98,103),'on the table':floor+table+cat(98,44)};
+const svg=k=>`<svg viewBox="0 0 200 130" role="img" aria-label="cat ${k.replace(' the table','')} the ${k==='under'||k==='on the table'?'table':k==='between'?'boxes':'box'}">${SC[k]}</svg>`;
+const HE={'in':'בתוך','on':'על','under':'מתחת ל','in front of':'לפני / מלפנים','behind':'מאחורי','next to':'ליד','between':'בין'};
+$('pGrid').innerHTML=Object.keys(HE).map(k=>`<div>${svg(k)}<b>${k}</b><span class="he">${HE[k]}</span></div>`).join('');
+const PR=[['next to','The cat is ___ the box.','next to','on','in'],['in','The cat is ___ the box.','in','under','next to'],['under','The cat is ___ the table.','under','on','behind'],['between','The cat is ___ the boxes.','between','next to','in front of'],['on','The cat is ___ the box.','on','under','between'],['behind','The cat is ___ the box.','behind','on','under'],['on the table','The cat is ___ the table.','on','under','between'],['in front of','The cat is ___ the box.','in front of','behind','on']];
+$('prList').innerHTML=PR.map((q,i)=>`<div class="q pq">${svg(q[0])}<div>${mcHTML(q.slice(1),i).replace('<div class="q">','<div>')}</div></div>`).join('');
+$('prList').addEventListener('click',mc);
+
+// 4A is/are
+const TI=[['There ___ a dog in the garden.','is','are'],['There ___ three pencils in my bag.','are','is'],['There ___ an apple on the table.','is','are'],['There ___ two cats under the bed.','are','is'],['There ___ a big tree next to my house.','is','are'],['There ___ many children in the class.','are','is'],['There ___ a book in the box.','is','are'],['There ___ four chairs in the kitchen.','are','is']];
+$('tiList').innerHTML=TI.map((q,i)=>mcHTML(q,i)).join('');$('tiList').addEventListener('click',mc);
+
+// 4B sentence builder
+const BD=['There is a cat on the bed.','There are two books on the table.','There is a ball under the table.','There is a box next to the bed.','There is a box between the bed and the table.'];
+const toks=s=>s.replace('.','').split(' ').concat(['.']);
+$('bdList').innerHTML=BD.map((s,i)=>`<div class="bld" data-i="${i}"><p style="margin:0 0 8px;font-weight:800">${i+1}.</p><div class="ans"></div><div class="pool">${shuf(toks(s)).map(w=>`<button class="wd">${w}</button>`).join('')}</div><div class="row"><button class="btn chk">Check</button><span class="msg" style="margin:0"></span></div></div>`).join('');
+$('bdList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.closest('.bld');if(c.dataset.done)return;const ans=c.querySelector('.ans'),pool=c.querySelector('.pool'),m=c.querySelector('.msg');
+ c.classList.remove('no');m.textContent='';
+ if(b.classList.contains('wd')){(b.parentElement===pool?ans:pool).appendChild(b);return}
+ if(b.classList.contains('chk')){if(pool.children.length){m.textContent='Use all the words.';return}
+  const got=[...ans.children].map(x=>x.textContent).join(' ').replace(' .','.');
+  if(got===BD[+c.dataset.i]){c.dataset.done=1;c.classList.add('ok');m.textContent='✓ Great!';m.style.color='var(--ok)';if(!c.dataset.miss)add(1);speak(got)}
+  else{c.dataset.miss=1;c.classList.add('no');m.textContent='Not yet – tap words to move them back.';m.style.color='var(--bad)'}}});
+
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('txt').value);$('cMsg').textContent='Copied – send it to your teacher!'}catch(e){$('cMsg').textContent='Select the text and copy it.'}});
+}
+</script>
+</body>
+</html>
