@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ben's Amazing Weekend</title>
+<meta name="claude:search" content="An animated interactive English story for learners about a boy visiting his cousin: the airport, a bakery, kites on a river, a castle tour, an international concert and a cosy last night. Each scene has a moving illustration, read-aloud and tap-to-translate words in Hebrew, followed by matching, Let's go to the, Do or Does, fill-in and story-order exercises with a score.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f26);--card:light-dark(#f2f8f9,#142f38);--ink:light-dark(#0f2a33,#eef6f7);--soft:light-dark(#4b6670,#a6c0c7);--teal:#0e4d64;--acc:#e6a92d;--hot:#e94f37;--ok:light-dark(#1f8a4c,#5fd394);--bad:light-dark(#c8392f,#ff8a80);--line:light-dark(#d5e5e9,#24444f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+h2{font-size:26px;margin-bottom:6px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.hint{color:var(--soft);margin:0 0 16px}.he{direction:rtl;unicode-bidi:isolate}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--teal);color:#fff;padding:26px 0 20px}
+.top h1{font-size:clamp(34px,7vw,50px)}.top p{margin:6px 0 0;color:#cfe6ec}
+.bar{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;border-top:1px solid #1d6a85}
+.bar .wrap{display:flex;gap:6px;align-items:center;padding-block:8px;overflow-x:auto}
+.bar a{flex:none;color:#fff;text-decoration:none;font-size:14px;padding:6px 11px;border-radius:99px;background:#17627d}
+.bar .sc{margin-inline-start:auto;flex:none;font-weight:700;color:var(--acc);font-size:15px}
+</style>
+<header class="top"><div class="wrap"><h1>Ben's Amazing Weekend</h1><p>An animated story with the new words · tap any coloured word to see it in Hebrew</p></div></header>
+<nav class="bar"><div class="wrap"><a href="#story">Story</a><a href="#words">Words</a><a href="#letsgo">Let's go to the…</a><a href="#dodoes">Do / Does</a><a href="#fill">Fill in</a><a href="#order">Order</a><span class="sc" id="score">⭐ 0 / 46</span></div></nav>
+
+<style>
+.scene{background:var(--card);border-radius:18px;overflow:hidden;margin-bottom:20px}
+.scene svg{display:block;width:100%;height:auto}
+.scene .tx{padding:14px 16px 14px}
+.scene h3{font-size:21px;margin-bottom:6px}.scene h3 span{color:var(--acc)}
+.scene p{margin:0 0 12px}
+b[data-k]{font-weight:700;color:var(--hot);border-bottom:2px dotted var(--hot);cursor:pointer;border-radius:4px}
+:root:not([data-theme=light]) b[data-k]{color:light-dark(var(--hot),#ff9b85);border-color:light-dark(var(--hot),#ff9b85)}
+.say{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 14px;font-size:15px;min-height:40px}
+/* animations */
+.plane{animation:land 7s ease-in-out infinite}
+@keyframes land{0%{transform:translate(-160px,-95px) rotate(12deg)}65%{transform:translate(120px,0) rotate(0)}100%{transform:translate(300px,0)}}
+.drift{animation:drift 14s linear infinite alternate}@keyframes drift{to{transform:translateX(40px)}}
+.steam{animation:steam 3s ease-out infinite;opacity:0}.steam.s2{animation-delay:1s}.steam.s3{animation-delay:2s}
+@keyframes steam{0%{transform:translateY(0);opacity:0}30%{opacity:.8}100%{transform:translateY(-30px);opacity:0}}
+.kite{animation:bob 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}.kite.b{animation-duration:2.4s}.kite.c{animation-duration:3.6s}
+@keyframes bob{0%{transform:translate(0,0) rotate(-6deg)}100%{transform:translate(8px,-10px) rotate(6deg)}}
+.flag{animation:wave 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 50%}@keyframes wave{to{transform:scaleX(.7) skewY(8deg)}}
+.arm{animation:point 2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 100%}@keyframes point{to{transform:rotate(-25deg)}}
+.note{animation:note 4s linear infinite;opacity:0}.note.n2{animation-delay:1.3s}.note.n3{animation-delay:2.6s}
+@keyframes note{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-70px) translateX(15px);opacity:0}}
+.spot{animation:pulse 2.5s ease-in-out infinite alternate}.spot.p2{animation-delay:1.2s}@keyframes pulse{from{opacity:.15}to{opacity:.45}}
+.tw{animation:tw 2s ease-in-out infinite alternate}.tw.t2{animation-delay:.7s}.tw.t3{animation-delay:1.4s}@keyframes tw{to{opacity:.2}}
+.glow{animation:glow 3s ease-in-out infinite alternate}@keyframes glow{from{opacity:.5}to{opacity:.95}}
+.bounce{animation:bnc 1.6s ease-in-out infinite alternate;transform-box:fill-box}@keyframes bnc{to{transform:translateY(-4px)}}
+</style>
+<main>
+<section id="story"><div class="wrap">
+
+<div class="scene">
+<svg viewBox="0 0 400 200" role="img" aria-label="A plane landing at an airport">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc9ef"/><stop offset="1" stop-color="#fff1cc"/></linearGradient></defs>
+<rect width="400" height="200" fill="url(#g1)"/><circle cx="345" cy="38" r="18" fill="#ffc93c"/>
+<g class="drift" fill="#fff"><ellipse cx="80" cy="40" rx="34" ry="10"/><ellipse cx="230" cy="55" rx="40" ry="11"/></g>
+<rect y="150" width="400" height="50" fill="#7bbf6a"/><rect y="162" width="400" height="22" fill="#4d5560"/>
+<path d="M0 173H400" stroke="#fff" stroke-width="2" stroke-dasharray="14 10"/>
+<rect x="18" y="108" width="112" height="42" fill="#e8eef4"/><rect x="18" y="104" width="112" height="6" fill="#0e4d64"/>
+<g fill="#7cc9ef"><rect x="26" y="118" width="16" height="12"/><rect x="48" y="118" width="16" height="12"/><rect x="70" y="118" width="16" height="12"/><rect x="92" y="118" width="16" height="12"/></g>
+<text x="74" y="145" font-size="9" text-anchor="middle" fill="#0e4d64" font-family="sans-serif" font-weight="700">AIRPORT</text>
+<rect x="145" y="82" width="12" height="68" fill="#d5dde5"/><rect x="137" y="72" width="28" height="14" fill="#0e4d64"/>
+<g class="plane"><g transform="translate(70 138)">
+<path d="M0 10Q3 3 16 3H80Q90 5 92 10Q90 15 80 15H16Q3 15 0 10Z" fill="#fff" stroke="#9fb3c6"/>
+<path d="M36 10L58-8H66L52 10Z" fill="#c9d6e4"/><path d="M76 5L86-9H91L88 8Z" fill="#e94f37"/>
+<g fill="#5b7fa8"><circle cx="20" cy="8" r="1.6"/><circle cx="27" cy="8" r="1.6"/><circle cx="34" cy="8" r="1.6"/><circle cx="62" cy="8" r="1.6"/><circle cx="69" cy="8" r="1.6"/></g></g></g>
+<g class="bounce"><circle cx="330" cy="128" r="7" fill="#f2c9a0"/><path d="M322 136h16v16h-16z" fill="#e94f37"/><path d="M336 138l10-12" stroke="#f2c9a0" stroke-width="3"/></g>
+</svg>
+<div class="tx"><h3><span>1</span> At the airport</h3>
+<p>Ben lives in London. He <b data-k="be crazy about">is crazy about</b> travelling. Today his plane <b data-k="land">lands</b> at the <b>airport</b> in Tel Aviv. His cousin Maya waits for him. She is very <b>excited</b>! "<b data-k="What is it like?">What is Israel like?</b>" Ben asks. "<b>Amazing</b>!" says Maya. "Let's <b>explore</b> it together."</p>
+<button class="say">🔊 Listen</button></div></div>
+
+<div class="scene">
+<svg viewBox="0 0 400 200" role="img" aria-label="A small bakery with warm bread in the window">
+<rect width="400" height="200" fill="#ffe9c7"/><rect y="186" width="400" height="14" fill="#d9b48a"/>
+<rect x="60" y="62" width="280" height="124" fill="#fff6e8"/>
+<rect x="130" y="22" width="140" height="26" rx="6" fill="#0e4d64"/><text x="200" y="41" font-size="15" text-anchor="middle" fill="#ffc93c" font-family="sans-serif" font-weight="700">BAKERY</text>
+<g fill="#e94f37"><rect x="60" y="52" width="28" height="22"/><rect x="116" y="52" width="28" height="22"/><rect x="172" y="52" width="28" height="22"/><rect x="228" y="52" width="28" height="22"/><rect x="284" y="52" width="28" height="22"/></g>
+<g fill="#fff"><rect x="88" y="52" width="28" height="22"/><rect x="144" y="52" width="28" height="22"/><rect x="200" y="52" width="28" height="22"/><rect x="256" y="52" width="28" height="22"/><rect x="312" y="52" width="28" height="22"/></g>
+<rect x="80" y="96" width="150" height="72" rx="4" fill="#cfe8f3"/>
+<g fill="#d9984a"><ellipse cx="108" cy="150" rx="18" ry="9"/><ellipse cx="146" cy="150" rx="18" ry="9"/></g>
+<rect x="172" y="136" width="44" height="22" rx="3" fill="#f7b6c2"/><g fill="#e94f37"><circle cx="182" cy="134" r="4"/><circle cx="194" cy="133" r="4"/><circle cx="206" cy="134" r="4"/></g>
+<g stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"><path class="steam" d="M104 138q-5-7 0-14t0-14"/><path class="steam s2" d="M144 138q-5-7 0-14t0-14"/><path class="steam s3" d="M124 138q-5-7 0-14t0-14"/></g>
+<rect x="255" y="100" width="62" height="86" rx="4" fill="#8b5a2b"/><circle cx="306" cy="146" r="3" fill="#ffc93c"/>
+<g class="bounce"><circle cx="370" cy="128" r="9" fill="#f2c9a0"/><path d="M360 118h20v-8h-20z" fill="#fff"/><path d="M359 138h22v40h-22z" fill="#fff"/></g>
+</svg>
+<div class="tx"><h3><span>2</span> At the bakery</h3>
+<p>In the morning, Maya and Ben visit a <b>local</b> <b>baker</b>. His shop <b data-k="be located in">is located in</b> a small street near the market. It has <b data-k="a variety of">a variety of</b> breads and cakes. Ben <b data-k="taste">tastes</b> a <b>strawberry</b> cake, and Maya eats <b>toast</b> with <b>lemon</b> jam. "<b>Delicious</b>!" says Ben. "Is the chocolate cake <b>available</b>?" "Sorry, we don't have any today." "Oh, what <b data-k="a shame">a shame</b>!"</p>
+<button class="say">🔊 Listen</button></div></div>
+
+<div class="scene">
+<svg viewBox="0 0 400 200" role="img" aria-label="Kites shaped like a heart, a star and a fish flying over a bridge">
+<rect width="400" height="200" fill="#bfe6ff"/><rect y="150" width="400" height="50" fill="#4aa3d8"/><rect y="138" width="400" height="14" fill="#7bbf6a"/>
+<path d="M30 150Q200 70 370 150" stroke="#8b5a2b" stroke-width="10" fill="none"/><path d="M20 112H380" stroke="#8b5a2b" stroke-width="6"/>
+<g stroke="#8b5a2b" stroke-width="3"><path d="M80 112V124M140 112V96M200 112V92M260 112V96M320 112V124"/></g>
+<g stroke="#5b6b78" stroke-width="1"><path d="M90 48L120 138M200 34L210 138M310 52L290 138"/></g>
+<g class="kite"><path d="M90 56C70 40 72 22 90 30C108 22 110 40 90 56Z" fill="#e94f37"/></g>
+<g class="kite b"><polygon points="200,14 206,30 223,30 209,40 214,56 200,46 186,56 191,40 177,30 194,30" fill="#ffc93c"/></g>
+<g class="kite c"><ellipse cx="310" cy="46" rx="20" ry="11" fill="#ff8a3d"/><polygon points="290,46 276,36 276,56" fill="#ff8a3d"/><circle cx="320" cy="43" r="2.5" fill="#10223a"/></g>
+<g><circle cx="120" cy="124" r="6" fill="#f2c9a0"/><rect x="114" y="130" width="12" height="10" fill="#e94f37"/><circle cx="290" cy="124" r="6" fill="#c98f5f"/><rect x="284" y="130" width="12" height="10" fill="#0e4d64"/></g>
+</svg>
+<div class="tx"><h3><span>3</span> Kites on the river</h3>
+<p>They walk <b>along</b> the river to an old <b>bridge</b>. Children fly <b data-k="kite">kites</b> in many <b data-k="shape">shapes</b>: a fish, a star and a <b>heart</b>. A man has kites <b data-k="for sale">for sale</b>, and Ben buys a red one. Flying kites is his new <b>hobby</b>! Maya takes a <b>selfie</b> and <b data-k="share">shares</b> it with her friends.</p>
+<button class="say">🔊 Listen</button></div></div>
+
+<div class="scene">
+<svg viewBox="0 0 400 200" role="img" aria-label="A tour guide in front of a castle with a lion sculpture">
+<rect width="400" height="200" fill="#ffd9a0"/><ellipse cx="200" cy="215" rx="300" ry="60" fill="#7bbf6a"/>
+<g fill="#c9b79c"><rect x="150" y="80" width="110" height="90"/><rect x="126" y="58" width="32" height="112"/><rect x="252" y="58" width="32" height="112"/></g>
+<g fill="#c9b79c"><rect x="126" y="50" width="8" height="10"/><rect x="138" y="50" width="8" height="10"/><rect x="150" y="50" width="8" height="10"/><rect x="252" y="50" width="8" height="10"/><rect x="264" y="50" width="8" height="10"/><rect x="276" y="50" width="8" height="10"/><rect x="160" y="72" width="10" height="10"/><rect x="180" y="72" width="10" height="10"/><rect x="200" y="72" width="10" height="10"/><rect x="220" y="72" width="10" height="10"/><rect x="240" y="72" width="10" height="10"/></g>
+<path d="M190 170V140a15 15 0 0 1 30 0V170Z" fill="#6b4a2b"/><g fill="#6b4a2b"><rect x="136" y="80" width="10" height="16" rx="5"/><rect x="264" y="80" width="10" height="16" rx="5"/></g>
+<path d="M268 50V18" stroke="#555" stroke-width="2"/><path class="flag" d="M268 18h26l-6 7 6 7h-26Z" fill="#e94f37"/>
+<rect x="320" y="150" width="44" height="22" fill="#a7a7a7"/><circle cx="342" cy="132" r="18" fill="#e6a92d"/><circle cx="342" cy="134" r="10" fill="#f3d27a"/><g fill="#10223a"><circle cx="338" cy="132" r="1.5"/><circle cx="346" cy="132" r="1.5"/></g>
+<g><circle cx="60" cy="122" r="9" fill="#c98f5f"/><rect x="51" y="132" width="18" height="34" fill="#0e4d64"/><path class="arm" d="M68 136l18-14" stroke="#c98f5f" stroke-width="4" stroke-linecap="round"/><path d="M86 122V102" stroke="#555" stroke-width="2"/><path d="M86 102h14v9h-14z" fill="#ffc93c"/></g>
+<g class="bounce"><circle cx="96" cy="152" r="6" fill="#f2c9a0"/><rect x="91" y="158" width="10" height="14" fill="#e94f37"/><circle cx="112" cy="152" r="6" fill="#f2c9a0"/><rect x="107" y="158" width="10" height="14" fill="#7c3aed"/></g>
+</svg>
+<div class="tx"><h3><span>4</span> The castle tour</h3>
+<p>In the afternoon they go on a <b>tour</b> of an old <b>castle</b>. The <b data-k="tour guide">tour guide</b> tells them about the history and <b>culture</b> of the <b>area</b>. In the garden there is a huge <b>sculpture</b> of a lion. "What a <b>sight</b>!" says Ben. After two hours, Maya is tired. "Let's <b data-k="take a break">take a break</b>." "<b data-k="Why not?">Why not?</b>" says Ben.</p>
+<button class="say">🔊 Listen</button></div></div>
+
+<div class="scene">
+<svg viewBox="0 0 400 200" role="img" aria-label="Musicians playing on a stage at night with music notes rising">
+<rect width="400" height="200" fill="#1b1440"/>
+<polygon class="spot" points="90,0 120,0 160,150 40,150" fill="#ffc93c"/><polygon class="spot p2" points="280,0 310,0 360,150 230,150" fill="#ff8a3d"/>
+<rect x="20" y="140" width="360" height="22" fill="#3a2a6b"/>
+<g><circle cx="110" cy="100" r="9" fill="#c98f5f"/><rect x="101" y="110" width="18" height="30" fill="#e94f37"/><ellipse cx="116" cy="124" rx="12" ry="7" fill="#e6a92d" transform="rotate(-25 116 124)"/><path d="M122 120l22-12" stroke="#8b5a2b" stroke-width="3"/></g>
+<g><circle cx="200" cy="96" r="9" fill="#f2c9a0"/><rect x="191" y="106" width="18" height="34" fill="#0ea5a0"/><circle cx="200" cy="130" r="13" fill="#eee"/><circle cx="200" cy="130" r="13" fill="none" stroke="#e94f37" stroke-width="3"/></g>
+<g><circle cx="290" cy="100" r="9" fill="#8a5a3c"/><rect x="281" y="110" width="18" height="30" fill="#ffc93c"/><path d="M278 112l26 6" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round"/></g>
+<g fill="#ffc93c" font-size="20" font-family="serif"><text class="note" x="125" y="95">♪</text><text class="note n2" x="210" y="88">♫</text><text class="note n3" x="300" y="95">♪</text></g>
+<g fill="#0c0a24"><circle cx="40" cy="186" r="12"/><circle cx="80" cy="184" r="12"/><circle cx="120" cy="186" r="12"/><circle cx="160" cy="184" r="12"/><circle cx="240" cy="186" r="12"/><circle cx="280" cy="184" r="12"/><circle cx="320" cy="186" r="12"/><circle cx="360" cy="184" r="12"/></g>
+<g class="bounce"><circle cx="200" cy="182" r="11" fill="#f2c9a0"/><circle cx="222" cy="182" r="11" fill="#c98f5f"/></g>
+</svg>
+<div class="tx"><h3><span>5</span> The concert</h3>
+<p>In the evening there is a free <b data-k="public">public</b> <b>concert</b> in the park. It's an <b>international</b> <b>event</b>, <b>including</b> <b data-k="musician">musicians</b> from ten countries. Every musician plays a different <b>instrument</b>. The <b>performance</b> is a <b>combination</b> of old and new music. "Do you want to sit in the first <b>row</b>?" Maya asks. "<b data-k="sounds good">Sounds good!</b>"</p>
+<button class="say">🔊 Listen</button></div></div>
+
+<div class="scene">
+<svg viewBox="0 0 400 200" role="img" aria-label="Two cousins under a blanket by a glowing lamp at night">
+<defs><radialGradient id="lg"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="200" fill="#22305a"/><rect x="230" y="24" width="140" height="90" rx="4" fill="#0d1838" stroke="#6b7fb0" stroke-width="4"/>
+<path d="M300 24V114M230 69H370" stroke="#6b7fb0" stroke-width="3"/><circle cx="345" cy="46" r="12" fill="#fff4c2"/>
+<g fill="#fff"><circle class="tw" cx="250" cy="40" r="1.6"/><circle class="tw t2" cx="275" cy="56" r="1.4"/><circle class="tw t3" cx="320" cy="92" r="1.6"/><circle class="tw" cx="255" cy="96" r="1.3"/><circle class="tw t2" cx="355" cy="88" r="1.4"/></g>
+<circle class="glow" cx="70" cy="80" r="70" fill="url(#lg)"/><path d="M70 100V172M52 172h36" stroke="#c9b79c" stroke-width="4"/><path d="M50 100h40l-10-30h-20z" fill="#ffc93c"/>
+<rect x="110" y="128" width="210" height="50" rx="10" fill="#8b5a2b"/><rect x="110" y="110" width="210" height="28" rx="10" fill="#a0693a"/>
+<circle cx="170" cy="122" r="11" fill="#f2c9a0"/><circle cx="210" cy="122" r="11" fill="#c98f5f"/>
+<path d="M130 134q20-8 40 0t40 0t40 0t50 0V176H130Z" fill="#3b82c4"/><g stroke="#ffc93c" stroke-width="2" opacity=".7"><path d="M150 150h140M150 162h140"/></g>
+<rect class="glow" x="226" y="124" width="26" height="18" rx="2" fill="#bfe6ff"/>
+</svg>
+<div class="tx"><h3><span>6</span> The last night</h3>
+<p>At night, they sit under a <b>blanket</b> next to a <b>lamp</b>. Ben reads an <b>article</b> on the festival <b>website</b>. "The <b>organizer</b> says they <b>celebrate</b> the festival every summer," he says. "Summer is my favourite <b>season</b>." "Will you <b>miss</b> Israel?" Maya asks. "<b data-k="of course">Of course!</b> I want to come back next year."</p>
+<button class="say">🔊 Listen</button></div></div>
+
+</div></section>
+
+<style>
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.match div{display:grid;gap:8px}
+.tile{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px;min-height:48px;font-weight:700;text-align:center}
+.tile.sel{border-color:var(--acc)}.tile.done{border-color:var(--ok);color:var(--ok);opacity:.6}
+.tile.no{border-color:var(--bad);animation:sh .3s}@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.msg{font-weight:700;margin-top:12px;min-height:1.6em}
+</style>
+<section id="words"><div class="wrap"><h2>1. Match the words</h2><p class="hint">Tap an English word, then its Hebrew meaning.</p>
+<div class="match"><div id="mEn"></div><div id="mHe" class="he"></div></div><p class="msg" id="mMsg"></p></div></section>
+
+<style>
+.go{font-family:Fredoka,sans-serif;font-size:24px;text-align:center;background:var(--teal);color:#fff;border-radius:14px;padding:14px;margin-bottom:14px}
+.go span{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:700}
+.chip.ok{background:var(--ok);border-color:var(--ok);color:#fff}.chip.bad{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+</style>
+<section id="letsgo"><div class="wrap"><h2>2. Let's go to the …</h2><p class="hint">Find the 8 words that can complete the sentence.</p>
+<div class="go">Let's go to the <span id="goW">…</span></div><div class="chips" id="goList"></div><p class="msg" id="goMsg"></p></div></section>
+
+<style>
+.q{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px}.q p{margin:0 0 10px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}.opts+.opts{margin-top:10px}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 16px;min-height:44px;font-weight:700;text-align:start}
+.opt.ok{border-color:var(--ok);background:var(--ok);color:#fff}.opt.bad{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--soft);text-align:center;font-weight:700;color:var(--ok)}
+.hide{display:none}
+</style>
+<section id="dodoes"><div class="wrap"><h2>3. Do or Does?</h2><p class="hint">Choose Do or Does. Then choose the correct answer in the Present Simple.</p><div id="ddList"></div></div></section>
+
+<section id="fill"><div class="wrap"><h2>4. Fill in the correct word</h2><p class="hint">Use the new words in new sentences.</p><div id="fList"></div></div></section>
+
+<style>
+.ord{display:grid;gap:8px}
+.ord button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;text-align:start;display:flex;gap:12px;align-items:center;min-height:52px}
+.ord .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:700}
+.ord button.on .n{background:var(--acc);color:#fff}.ord button.ok{border-color:var(--ok)}.ord button.ok .n{background:var(--ok)}.ord button.bad{border-color:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;background:var(--teal);color:#fff;border-radius:99px;padding:10px 20px;font-weight:700;min-height:44px}.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.end{background:var(--teal);color:#fff;text-align:center;padding:40px 18px}.end p{color:#cfe6ec;margin:6px 0 0}
+</style>
+<section id="order"><div class="wrap"><h2>5. Put the story in order</h2><p class="hint">Tap the sentences from first (1) to last (6).</p>
+<div class="ord" id="ordList"></div><div class="row"><button class="btn" id="ordCheck">Check</button><button class="btn g" id="ordReset">Start again</button></div><p class="msg" id="ordMsg"></p></div></section>
+</main>
+<footer class="end"><h2 id="endT">Your score: 0 / 46</h2><p id="endP">Do all the exercises to fill your stars!</p></footer>
+
+<div id="pop" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--teal);color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 6px 24px #0005;display:none;gap:8px;align-items:center;z-index:9;max-width:92vw;font-size:18px"></div>
+
+<script>
+{
+const G={'land':'לנחות','airport':'שדה תעופה','be crazy about':'להיות משוגע על','excited':'נרגש','What is it like?':'איך זה?','amazing':'מדהים','explore':'לחקור, לגלות','local':'מקומי','baker':'אופה','be located in':'להיות ממוקם ב','a variety of':'מגוון של','taste':'לטעום','strawberry':'תות','toast':'טוסט','lemon':'לימון','delicious':'טעים מאוד','available':'זמין, יש במלאי','a shame':'חבל','along':'לאורך','bridge':'גשר','kite':'עפיפון','shape':'צורה','heart':'לב','for sale':'למכירה','hobby':'תחביב','selfie':'סלפי','share':'לשתף','tour':'סיור','castle':'טירה','tour guide':'מדריך טיולים','culture':'תרבות','area':'אזור','sculpture':'פסל','sight':'מראה','take a break':'לעשות הפסקה','Why not?':'למה לא?','public':'ציבורי','concert':'קונצרט, הופעה','international':'בינלאומי','event':'אירוע','including':'כולל','musician':'מוזיקאי','instrument':'כלי נגינה','performance':'הופעה, ביצוע','combination':'שילוב','row':'שורה','sounds good':'נשמע טוב','blanket':'שמיכה','lamp':'מנורה','article':'כתבה, מאמר','website':'אתר אינטרנט','organizer':'מארגן','celebrate':'לחגוג','season':'עונה','miss':'להתגעגע','of course':'כמובן'};
+const TOTAL=46;let score=0;const $=s=>document.getElementById(s);
+const add=n=>{score+=n;$('score').textContent='⭐ '+score+' / '+TOTAL;$('endT').textContent='Your score: '+score+' / '+TOTAL;$('endP').textContent=score===TOTAL?'Perfect! What an amazing weekend! 🎉':score>=36?'Great work! Check the ones you missed.':'Keep going – you can do it!'};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+
+const pop=$('pop');let pt;
+document.querySelectorAll('.scene b').forEach(b=>{if(!b.dataset.k)b.dataset.k=b.textContent.toLowerCase();b.tabIndex=0;b.setAttribute('role','button');
+ const show=()=>{const k=b.dataset.k;pop.innerHTML='';const e=document.createElement('b');e.textContent=k;const h=document.createElement('span');h.className='he';h.textContent=G[k]||'';pop.append(e,' – ',h);pop.style.display='flex';speak(k);clearTimeout(pt);pt=setTimeout(()=>pop.style.display='none',3500)};
+ b.addEventListener('click',show);b.addEventListener('keydown',e=>{if(e.key==='Enter')show()})});
+document.querySelectorAll('.say').forEach(b=>b.addEventListener('click',()=>speak(b.parentElement.querySelector('p').textContent)));
+
+// 1 match
+const MW=['land','airport','baker','delicious','bridge','kite','castle','tour guide','sculpture','musician','instrument','blanket'];
+let sel=null,matched=0;
+$('mEn').innerHTML=shuf(MW).map(w=>`<button class="tile" data-w="${w}">${w}</button>`).join('');
+$('mHe').innerHTML=shuf(MW).map(w=>`<button class="tile" data-w="${w}">${G[w]}</button>`).join('');
+$('mEn').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||t.disabled)return;$('mEn').querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));t.classList.add('sel');sel=t;speak(t.dataset.w)});
+$('mHe').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||t.disabled||!sel)return;
+ if(t.dataset.w===sel.dataset.w){[t,sel].forEach(x=>{x.classList.remove('sel');x.classList.add('done');x.disabled=true});sel=null;matched++;add(1);$('mMsg').textContent=matched===MW.length?'All 12 words matched! 🎉':''}
+ else{t.classList.add('no');setTimeout(()=>t.classList.remove('no'),400)}});
+
+// 2 let's go
+const GOY=['airport','castle','concert','theater','gym','desert','factory','bridge'],GON=['delicious','excited','lemon','selfie','available','along'];
+let found=0;
+$('goList').innerHTML=shuf(GOY.concat(GON)).map(w=>`<button class="chip" data-y="${GOY.includes(w)}">${w}</button>`).join('');
+$('goList').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||c.disabled)return;c.disabled=true;$('goW').textContent=c.textContent+(c.dataset.y==='true'?' ✓':' ✗');
+ if(c.dataset.y==='true'){c.classList.add('ok');found++;add(1);speak("Let's go to the "+c.textContent);$('goMsg').textContent=found===8?'You found all 8 places! 🎉':found+' of 8 found'}
+ else{c.classList.add('bad');$('goMsg').textContent='"'+c.textContent+'" is not a place. Try again!'}});
+
+// 3 do/does
+const DD=[['Ben live in London?','Does',['Yes, he lives in London.','No, he doesn\'t live in London.','Yes, he live in London.']],
+['Maya and Ben visit a baker?','Do',['Yes, they visit a baker.','No, they don\'t visit a baker.','Yes, they visits a baker.']],
+['the baker have chocolate cake today?','Does',['No, he doesn\'t have chocolate cake today.','Yes, he has chocolate cake today.','No, he don\'t have chocolate cake today.']],
+['the children fly kites?','Do',['Yes, they fly kites.','No, they don\'t fly kites.','Yes, they flies kites.']],
+['the musicians come from one country?','Do',['No, they don\'t come from one country.','Yes, they come from one country.','No, they doesn\'t come from one country.']],
+['Ben read an article at night?','Does',['Yes, he reads an article at night.','No, he doesn\'t read an article at night.','Yes, he read an article at night.']]];
+$('ddList').innerHTML=DD.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. <span class="blank"></span> ${q[0]}</p><div class="opts dd">${['Do','Does'].map(o=>`<button class="opt" data-a="${o===q[1]}" data-v="${o}">${o}</button>`).join('')}</div><div class="opts an hide">${shuf(q[2].map((a,j)=>[a,j===0])).map(a=>`<button class="opt" data-a="${a[1]}">${a[0]}</button>`).join('')}</div></div>`).join('');
+$('ddList').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const g=b.parentElement,q=b.closest('.q');if(g.dataset.done)return;
+ if(b.dataset.a==='true'){g.dataset.done=1;b.classList.add('ok');g.querySelectorAll('.opt').forEach(x=>x.disabled=true);if(!g.dataset.miss)add(1);
+  if(g.classList.contains('dd')){q.querySelector('.blank').textContent=b.dataset.v;q.querySelector('.an').classList.remove('hide')}else speak(b.textContent)}
+ else{g.dataset.miss=1;b.classList.add('bad');b.disabled=true}});
+
+// 4 fill in
+const F=[['My brother ___ about soccer. He plays every day.','is crazy','is located','is available'],['The ___ makes fresh bread every morning.','baker','musician','organizer'],['I play the guitar. What ___ do you play?','instrument','sculpture','article'],['Winter is my favourite ___ .','season','row','shape'],['This house is ___ . It costs $300,000.','for sale','along','delicious'],['Mmm! This pizza is ___ !','delicious','international','public'],['We are tired. Let\'s ___ .','take a break','share','explore'],['I ___ my grandmother. She lives far away.','miss','taste','land']];
+$('fList').innerHTML=F.map((q,i)=>`<div class="q"><p>${i+1}. ${q[0].replace('___','<span class="blank"></span>')}</p><div class="opts">${shuf(q.slice(1).map((o,j)=>[o,j===0])).map(o=>`<button class="opt" data-a="${o[1]}">${o[0]}</button>`).join('')}</div></div>`).join('');
+$('fList').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const g=b.parentElement,q=b.closest('.q');if(g.dataset.done)return;
+ if(b.dataset.a==='true'){g.dataset.done=1;b.classList.add('ok');g.querySelectorAll('.opt').forEach(x=>x.disabled=true);q.querySelector('.blank').textContent=b.textContent;if(!g.dataset.miss)add(1);speak(q.querySelector('p').textContent.replace(/^\d+\.\s*/,''))}
+ else{g.dataset.miss=1;b.classList.add('bad');b.disabled=true}});
+
+// 5 order
+const ORD=["Ben's plane lands at the airport.",'Ben tastes a strawberry cake.','Ben buys a red kite.','They see a sculpture of a lion.','They sit in the first row at the concert.','Ben reads an article on the website.'];
+let picks=[],ordDone=false;const so=shuf([0,1,2,3,4,5]);
+const drawOrd=()=>{$('ordList').innerHTML=so.map(i=>{const p=picks.indexOf(i);return `<button data-i="${i}" class="${p>-1?'on':''}"><span class="n">${p>-1?p+1:''}</span><span>${ORD[i]}</span></button>`}).join('')};drawOrd();
+$('ordList').addEventListener('click',e=>{if(ordDone)return;const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,p=picks.indexOf(i);if(p>-1)picks=picks.slice(0,p);else picks.push(i);drawOrd();$('ordMsg').textContent=''});
+$('ordReset').addEventListener('click',()=>{if(ordDone)return;picks=[];drawOrd();$('ordMsg').textContent=''});
+$('ordCheck').addEventListener('click',()=>{if(ordDone)return;if(picks.length<6){$('ordMsg').textContent='Number all 6 sentences first.';return}
+ let r=0;$('ordList').querySelectorAll('button').forEach(b=>{const i=+b.dataset.i,ok=picks.indexOf(i)===i;if(ok)r++;b.classList.add(ok?'ok':'bad')});ordDone=true;add(r);$('ordMsg').textContent=r===6?'Perfect order! 🎉':r+' of 6 in the right place.'});
+}
+</script>
+</body>
+</html>
