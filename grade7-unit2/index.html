@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noa's game – Unit 2 practice</title>
+<meta name="claude:search" content="An interactive English practice page for 7th graders on Unit 2, Teamwork. Students read a short article about a young wheelchair basketball player, tap words for Hebrew meanings, answer comprehension questions with instant feedback, order events and find information by paragraph, then review vocabulary and draft a short paragraph with a live word counter. Bright basketball-court look in orange and navy, like an online worksheet or reading quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ef,#12151b);--ink:light-dark(#1b1d24,#f1ede6);--soft:light-dark(#5d6170,#a9adb9);--panel:light-dark(#ffffff,#1c2029);--line:light-dark(#eadfcd,#333846);--or:#e8590c;--orl:light-dark(#ffe8d6,#3a2414);--navy:light-dark(#1d3557,#1a2c48);--ok:light-dark(#2b8a3e,#69db7c);--okl:light-dark(#e6f6e9,#173322);--no:light-dark(#c92a2a,#ff8787);--nol:light-dark(#fdeaea,#3a1c1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h2{font-size:clamp(26px,5vw,36px);line-height:1.1;margin:0 0 6px}
+h3{font-size:19px;margin:28px 0 8px}
+.he{direction:rtl;unicode-bidi:isolate;color:var(--soft);font-size:15px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+button,select,input,textarea{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;padding-block:32px 26px}
+header h1{font-size:clamp(34px,7vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800}
+header p{margin:0;color:#d6deea}
+header svg{width:100%;max-height:240px}
+@media(max-width:560px){header .wrap{grid-template-columns:1fr}header svg{max-height:170px}}
+.bar{position:sticky;top:0;z-index:5;background:var(--or);color:#fff;font-weight:700}
+.bar .wrap{display:flex;gap:12px;align-items:center;padding-block:9px;flex-wrap:wrap}
+.track{flex:1 1 160px;height:10px;background:rgb(255 255 255/.35);border-radius:6px;overflow:hidden}
+.fill{height:100%;width:0;background:#fff;transition:width .4s}
+.bar nav{display:flex;gap:6px;overflow-x:auto;width:100%}
+.bar nav a{flex:none;color:#fff;text-decoration:none;font-weight:500;font-size:14px;padding:4px 10px;border-radius:20px;background:rgb(0 0 0/.15)}
+</style>
+<header>
+<div class="wrap">
+<div>
+<h1>Noa's game</h1>
+<p>Grade 7 · Unit 2 · Teamwork — reading practice with instant feedback</p>
+<p class="he" style="color:#c3cde0;margin-top:6px">תרגול אינטראקטיבי לדף ההכנה – דגש על קטע הקריאה</p>
+</div>
+<svg viewBox="0 0 260 200" role="img" aria-label="A basketball over the hoop on a court">
+<rect x="0" y="150" width="260" height="50" fill="#c96f2b"/>
+<path d="M0 162h260" stroke="#fff" stroke-width="2" opacity=".6"/>
+<path d="M60 200a70 40 0 0 1 140 0" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
+<rect x="150" y="18" width="80" height="54" rx="3" fill="#fff"/>
+<rect x="175" y="36" width="30" height="22" fill="none" stroke="#e8590c" stroke-width="3"/>
+<rect x="186" y="72" width="8" height="78" fill="#b8c2d3"/>
+<ellipse cx="190" cy="76" rx="22" ry="5" fill="none" stroke="#e8590c" stroke-width="4"/>
+<path d="M170 78l6 24M180 80l3 24M190 81v24M200 80l-3 24M210 78l-6 24M174 92h32" stroke="#fff" stroke-width="1.5" opacity=".8"/>
+<circle cx="92" cy="70" r="40" fill="#e8590c"/>
+<path d="M52 70h80M92 30v80M64 42c16 14 16 42 0 56M120 42c-16 14-16 42 0 56" fill="none" stroke="#1b1d24" stroke-width="3"/>
+<path d="M30 130c20-30 40-50 60-56" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 6" opacity=".6"/>
+</svg>
+</div>
+</header>
+<div class="bar"><div class="wrap">
+<span id="score">0 / 0 points</span><div class="track"><div class="fill" id="fill"></div></div>
+<nav><a href="#warm">Key words</a><a href="#read">Reading</a><a href="#qs">Questions</a><a href="#more">Extra reading</a><a href="#review">Vocabulary</a><a href="#write">Writing</a></nav>
+</div></div>
+
+<style>
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.q p{margin:0 0 10px;font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);cursor:pointer;text-align:start}
+.opt:hover{border-color:var(--or)}
+.opt.ok{border-color:var(--ok);background:var(--okl)}
+.opt.no{border-color:var(--no);background:var(--nol)}
+.opt.on{border-color:var(--navy);background:var(--orl)}
+.fb{margin-top:8px;font-size:15px;min-height:1px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.go{min-height:44px;padding:8px 18px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
+.ghost{min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:10px;background:transparent;cursor:pointer}
+input[type=text],select,textarea{font-size:16px;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+input[type=text]{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.tip{background:var(--orl);border-radius:12px;padding:12px 16px;margin:14px 0;font-size:15px}
+</style>
+<section id="warm"><div class="wrap">
+<h2>Before you read: key words</h2>
+<p class="he">בחרו את התרגום הנכון. המילים האלה מופיעות בקטע.</p>
+<div id="warmList"></div>
+</div></section>
+
+<style>
+.para{background:var(--panel);border-left:5px solid var(--or);border-radius:0 14px 14px 0;padding:14px 16px;margin:14px 0;position:relative}
+.para b.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;margin-right:8px}
+.g{border:0;background:none;padding:0;color:inherit;border-bottom:2px dotted var(--or);cursor:pointer;font:inherit}
+.g.star{background:var(--orl);border-radius:4px;padding:0 3px}
+.say{float:right;min-height:36px;padding:4px 10px;border:1px solid var(--line);border-radius:20px;background:var(--bg);font-size:14px;cursor:pointer;margin-left:8px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:30px;font-size:18px;box-shadow:0 6px 20px rgb(0 0 0/.25);opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+</style>
+<section id="read"><div class="wrap">
+<h2>Part 3 — Read the article</h2>
+<p class="he">קראו את הקטע. לחצו על מילה עם קו מנוקד כדי לראות תרגום. מילים מסומנות = מילון בתחתית הדף המקורי.</p>
+<div id="passage"></div>
+<div class="tip"><b>Exam tip:</b> every question tells you the paragraph. Find the key word from the question in that paragraph, then read the sentence around it.<br><span class="he">טיפ: מצאו את מילת המפתח מהשאלה בפסקה, וקראו את המשפט שסביבה.</span></div>
+</div></section>
+
+<section id="qs"><div class="wrap">
+<h2>Part 3 — Questions from the sheet</h2>
+<p class="he">השאלות מדף ההכנה, עם בדיקה מיידית.</p>
+<div id="qList"></div>
+</div></section>
+
+<style>
+.seq{display:grid;gap:8px;margin:10px 0}
+.seq button{min-height:44px;text-align:start;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);cursor:pointer}
+.seq button:disabled{opacity:.35;cursor:default}
+.picked{counter-reset:s;display:grid;gap:6px;margin:10px 0;padding:0;list-style:none}
+.picked li{counter-increment:s;padding:8px 12px;border-radius:10px;background:var(--orl)}
+.picked li::before{content:counter(s) ". ";font-weight:700}
+.picked li.ok{background:var(--okl)}.picked li.no{background:var(--nol)}
+.pn{min-width:52px}
+</style>
+<section id="more"><div class="wrap">
+<h2>Extra reading practice</h2>
+<p class="he">עוד תרגול על אותו קטע – סדר אירועים, איתור פסקה, ומשמעות מילים בהקשר.</p>
+<h3>A. Put Noa's story in order</h3>
+<p class="he">לחצו על האירועים לפי הסדר שבו קרו.</p>
+<div class="q"><div class="seq" id="seqOpts"></div><ol class="picked" id="seqPicked"></ol>
+<div class="row"><button class="go" id="seqCheck">Check</button><button class="ghost" id="seqReset">Start again</button></div><div class="fb" id="seqFb"></div></div>
+<h3>B. Which paragraph tells us…?</h3>
+<p class="he">באיזו פסקה (1–4) נמצא המידע?</p>
+<div id="paraList"></div>
+<h3>C. Words and sentences in context</h3>
+<p class="he">מה המשמעות בתוך הקטע?</p>
+<div id="ctxList"></div>
+</div></section>
+
+<section id="review"><div class="wrap">
+<h2>Vocabulary review (Part 2)</h2>
+<p class="he">חזרה קצרה על תרגול אוצר המילים מהדף.</p>
+<h3>A. Circle the correct answer</h3>
+<div id="p2a"></div>
+<h3>B. Match the sentence that follows</h3>
+<div id="p2b"></div>
+<h3>C. Complete with: call · close · court · include · notes · point · top · towards</h3>
+<div id="p2c"></div>
+</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{min-height:40px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:15px}
+textarea{width:100%;min-height:170px;line-height:1.6;resize:vertical}
+.checks{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px;font-size:15px}
+.checks li::before{content:"○ ";color:var(--soft)}
+.checks li.ok{color:var(--ok)}.checks li.ok::before{content:"✓ ";color:var(--ok)}
+.count{font-weight:800;font-size:22px}
+footer{padding:30px 0 60px;color:var(--soft);font-size:14px}
+</style>
+<section id="write"><div class="wrap">
+<h2>Part 4 — Writing</h2>
+<p>Write 20–30 words about a game or sport you would like to try. Say what it is, why it looks fun, and how you think you will feel.</p>
+<p class="he">כתבו 20–30 מילים על משחק או ספורט שתרצו לנסות.</p>
+<p style="margin-bottom:2px;font-weight:500">Tap to add a sentence starter:</p>
+<div class="chips" id="starters"></div>
+<p style="margin-bottom:2px;font-weight:500">Word bank:</p>
+<div class="chips" id="bank"></div>
+<textarea id="essay" placeholder="I would like to try…" aria-label="Your paragraph"></textarea>
+<div class="row"><span class="count" id="wc">0</span><span>words</span><button class="ghost" id="copy" style="margin-left:auto">Copy my text</button></div>
+<ul class="checks" id="checks"></ul>
+</div></section>
+
+<footer><div class="wrap">Based on the Grade 7 Unit 2 Teamwork prep sheet. Your answers stay on this device only.</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const solved=new Set();let total=0;
+const upd=()=>{$('#score').textContent=solved.size+' / '+total+' points';$('#fill').style.width=(total?solved.size/total*100:0)+'%'};
+const toast=(t)=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2600)};
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+// multiple choice: {q, o:[], a:index, why}
+let uid=0;
+function mc(list,host,prefix){
+  host.innerHTML=list.map((it,i)=>{const id=prefix+i;total++;return `<div class="q" data-id="${id}"><p>${it.q}</p>${it.he?`<div class="he" style="margin:-6px 0 8px">${it.he}</div>`:''}<div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="fb"></div></div>`}).join('');
+  host.querySelectorAll('.q').forEach((box,i)=>{const it=list[i];box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const j=+b.dataset.j,fb=box.querySelector('.fb');box.querySelectorAll('.opt').forEach(x=>x.classList.remove('no'));
+    if(j===it.a){b.classList.add('ok');fb.className='fb ok';fb.textContent='Correct! '+(it.why||'');solved.add(box.dataset.id);upd()}
+    else{b.classList.add('no');fb.className='fb no';fb.textContent=it.hint||'Not quite – try again.'}
+  })});
+}
+// dropdown: {q (with ___), o:[], a:string}
+function dd(list,host,prefix,opts){
+  host.innerHTML=list.map((it,i)=>{total++;const sel=`<select data-i="${i}" aria-label="Answer ${i+1}"><option value="">choose…</option>${(it.o||opts).map(o=>`<option>${o}</option>`).join('')}</select>`;return `<div class="q" data-id="${prefix+i}"><p>${(i+1)+'. '+it.q.replace('___',sel)}</p><div class="fb"></div></div>`}).join('');
+  host.querySelectorAll('select').forEach(s=>s.onchange=()=>{const it=list[s.dataset.i],box=s.closest('.q'),fb=box.querySelector('.fb');
+    if(!s.value){fb.textContent='';return}
+    if(s.value===it.a){fb.className='fb ok';fb.textContent='Correct!'+(it.why?' '+it.why:'');s.style.borderColor='var(--ok)';solved.add(box.dataset.id)}
+    else{fb.className='fb no';fb.textContent='Try again.';s.style.borderColor='var(--no)';solved.delete(box.dataset.id)}upd()});
+}
+
+// ---------- warm-up
+mc([
+ {q:'focus',o:['להתרכז','לזרוק','להצטרף'],a:0},
+ {q:'court (basketball court)',o:['דגל','מגרש','מדליה'],a:1},
+ {q:'throw',o:['לזרוק','לקרוא בשם','להתחרות'],a:0},
+ {q:'technique',o:['מאמץ','טכניקה / שיטה','אירוע'],a:1},
+ {q:'at first',o:['בסוף','בהתחלה','בפעם הראשונה בחיים'],a:1},
+ {q:'national',o:['לאומי','גופני','מוכשר'],a:0},
+ {q:'effort',o:['אלוף','מאמץ','רעיון'],a:1},
+ {q:'top player',o:['שחקן חדש','שחקן מוביל / הטוב ביותר','שחקן גבוה'],a:1}
+],$('#warmList'),'w');
+
+// ---------- passage
+const G={wheelchair:'wheelchair = כיסא גלגלים',accident:'accident = תאונה',coach:'coach = מאמן',give:'give up = לוותר',focus:'focus = להתרכז',therapist:'physical therapist = פיזיותרפיסט/ית',court:'court = מגרש',throw:'throw = לזרוק',technique:'technique = טכניקה / שיטה',national:'national team = נבחרת לאומית',youth:'youth = נוער',travels:'travels = נוסעת',medal:'medal = מדליה',tournament:'tournament = טורניר',dreams:'dreams of = חולמת על',effort:'effort = מאמץ',top:'top = מוביל / הטוב ביותר',Paralympic:'Paralympic Games = המשחקים הפראלימפיים (אולימפיאדה לספורטאים עם מוגבלות)',first:'at first = בהתחלה',stayed:'stayed = נשארה',slow:'slow = איטית',became:'became better = השתפרה'};
+const w=(k,t,star)=>`<button class="g${star?' star':''}" data-k="${k}">${t}</button>`;
+const P=[
+ `Noa is twelve years old. She loves basketball. When she plays, she thinks only about the game. She doesn't think about her ${w('wheelchair','wheelchair',1)}. This helps her ${w('focus','focus')} and do her best.`,
+ `When she was seven, Noa had an ${w('accident','accident',1)} and could not walk well. At ${w('first','first')} she was sad and ${w('stayed','stayed')} at home. Then her physical ${w('therapist','therapist')} took her to a basketball ${w('court','court')} for wheelchair players. Noa was ${w('slow','slow')} and couldn't ${w('throw','throw')} the ball to the basket. But she practiced her ${w('technique','technique')} with her ${w('coach','coach',1)} every day and ${w('became','became better')}.`,
+ `Today Noa plays on the ${w('youth','youth')} ${w('national','national team')}. She ${w('travels','travels')} to games in many countries and she ${w('dreams','dreams of')} the ${w('Paralympic','Paralympic Games')}. In 2026, her team won the gold ${w('medal','medal')} at a big ${w('tournament','tournament')}.`,
+ `Noa tells young players, "Don't ${w('give','give up',1)}. You can be a ${w('top','top')} player, too." For Noa, basketball is not only about winning. It is about friends, ${w('effort','effort')} and having fun.`
+];
+$('#passage').innerHTML=P.map((t,i)=>`<div class="para"><button class="say" data-p="${i}" aria-label="Listen to paragraph ${i+1}">▶ Listen</button><b class="n">${i+1}</b>${t}</div>`).join('');
+$('#passage').addEventListener('click',e=>{
+  const g=e.target.closest('.g');if(g){toast(G[g.dataset.k]);return}
+  const s=e.target.closest('.say');if(s){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.parentElement.textContent.replace('▶ Listen','').replace(/^\d/,''));u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(err){toast('Audio is not available here')}}
+});
+
+// ---------- sheet questions
+const qHost=$('#qList');
+const Q=[
+ {t:'mc',q:'1. What does Noa think about when she plays? (paragraph 1)',o:['a. her wheelchair','b. the game','c. her friends','d. her coach'],a:1,why:'"She thinks only about the game."',hint:'Look for "she thinks only about…" in paragraph 1.'},
+ {t:'txt',q:'2. How did Noa feel at first? (paragraph 2) — write a sentence.',test:/sad/i,model:'At first, Noa was sad (and she stayed at home).',hint:'Find "At first" in paragraph 2. Which feeling word comes after it?'},
+ {t:'txt',q:'3a. A ________ took Noa to a basketball court. (paragraph 2)',test:/therapist/i,model:'A physical therapist took Noa to a basketball court.',hint:'Who took her? Look before "took her to a basketball court".'},
+ {t:'txt',q:'3b. Today she plays on the ________ . (paragraph 3)',test:/national\s*team/i,model:'Today she plays on the youth national team.',hint:'Find "Today Noa plays on the…" in paragraph 3.'},
+ {t:'txt',q:'4. What does Noa tell young players? (paragraph 4) — write a sentence.',test:/give\s*up|top player/i,model:'She tells them: "Don\'t give up. You can be a top player, too."',hint:'Look for the words inside the quotation marks " " in paragraph 4.'},
+ {t:'mc',q:'5.1 Noa has played basketball since she was a baby.',o:['True','False'],a:1,why:'She started after her accident, when she was seven.',hint:'Paragraph 2 – when did she go to the court?'},
+ {t:'mc',q:'5.2 Noa is on the youth national team.',o:['True','False'],a:0,why:'Paragraph 3: "Today Noa plays on the youth national team."'},
+ {t:'mc',q:'5.3 Basketball is only about winning for Noa.',o:['True','False'],a:1,why:'"Basketball is not only about winning."',hint:'Read the last two sentences carefully – look for "not".'},
+ {t:'two',q:'6. Choose TWO correct answers.',o:['a. Noa travels to games in other countries.','b. Noa was fast at the beginning.','c. Noa dreams of the Paralympic Games.','d. Noa stopped playing after the accident.'],a:[0,2]}
+];
+qHost.innerHTML=Q.map((it,i)=>{total++;const id='q'+i;
+  if(it.t==='mc')return `<div class="q" data-id="${id}" data-i="${i}"><p>${it.q}</p><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="fb"></div></div>`;
+  if(it.t==='txt')return `<div class="q" data-id="${id}" data-i="${i}"><p>${it.q}</p><input type="text" autocomplete="off" aria-label="Your answer"><div class="row"><button class="go" data-act="chk">Check</button><button class="ghost" data-act="hint">Hint</button><button class="ghost" data-act="model">Show answer</button></div><div class="fb"></div></div>`;
+  return `<div class="q" data-id="${id}" data-i="${i}"><p>${it.q}</p><div class="opts" style="flex-direction:column">${it.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="row"><button class="go" data-act="two">Check</button></div><div class="fb"></div></div>`;
+}).join('');
+qHost.addEventListener('click',e=>{
+  const box=e.target.closest('.q');if(!box)return;const it=Q[box.dataset.i],fb=box.querySelector('.fb');
+  const ok=m=>{fb.className='fb ok';fb.textContent=m;solved.add(box.dataset.id);upd()},no=m=>{fb.className='fb no';fb.textContent=m};
+  const b=e.target.closest('.opt');
+  if(b&&it.t==='mc'){box.querySelectorAll('.opt').forEach(x=>x.classList.remove('no'));if(+b.dataset.j===it.a){b.classList.add('ok');ok('Correct! '+(it.why||''))}else{b.classList.add('no');no(it.hint||'Try again.')}return}
+  if(b&&it.t==='two'){b.classList.toggle('on');return}
+  const act=e.target.dataset.act;
+  if(act==='two'){const on=[...box.querySelectorAll('.opt.on')].map(x=>+x.dataset.j);box.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','no'));
+    if(on.length!==2){no('Choose exactly TWO answers.');return}
+    on.forEach(j=>box.querySelector(`[data-j="${j}"]`).classList.add(it.a.includes(j)?'ok':'no'));
+    if(on.every(j=>it.a.includes(j)))ok('Correct! Both are in paragraph 3.');else no('One answer is wrong. Check paragraphs 2 and 3.')}
+  if(act==='chk'){const v=box.querySelector('input').value.trim();if(!v){no('Write your answer first.');return}
+    if(it.test.test(v))ok('Good! Model answer: '+it.model);else no('Not yet. '+it.hint)}
+  if(act==='hint'){fb.className='fb';fb.textContent='💡 '+it.hint}
+  if(act==='model'){fb.className='fb';fb.textContent='Model answer: '+it.model+' (Now write it in your own words.)'}
+});
+qHost.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')e.target.closest('.q').querySelector('[data-act=chk]').click()});
+
+// ---------- sequence
+const EV=['Noa had an accident.','Noa was sad and stayed at home.','Her physical therapist took her to a basketball court.','She practiced her technique with her coach every day.','She joined the youth national team.','Her team won the gold medal at a big tournament.'];
+total++;let pick=[];
+const drawSeq=()=>{$('#seqOpts').innerHTML=shuf(EV.map((t,i)=>({t,i}))).map(e=>`<button data-i="${e.i}">${e.t}</button>`).join('');$('#seqPicked').innerHTML='';pick=[];$('#seqFb').textContent=''};
+drawSeq();
+$('#seqOpts').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;b.disabled=true;pick.push(+b.dataset.i);$('#seqPicked').insertAdjacentHTML('beforeend',`<li>${EV[b.dataset.i]}</li>`)};
+$('#seqCheck').onclick=()=>{const fb=$('#seqFb');if(pick.length<EV.length){fb.className='fb no';fb.textContent='Choose all 6 events first.';return}
+  const lis=$('#seqPicked').children;let good=0;pick.forEach((v,i)=>{const r=v===i;lis[i].className=r?'ok':'no';if(r)good++});
+  if(good===EV.length){fb.className='fb ok';fb.textContent='Perfect order!';solved.add('seq');upd()}else{fb.className='fb no';fb.textContent=good+' of 6 in the right place. Red ones are in the wrong place – start again and use paragraphs 2 and 3.'}};
+$('#seqReset').onclick=drawSeq;
+
+// ---------- paragraph finder
+mc([
+ {q:'…how Noa got hurt?',o:['1','2','3','4'],a:1,why:'"Noa had an accident" – paragraph 2.'},
+ {q:'…what Noa won?',o:['1','2','3','4'],a:2,why:'"won the gold medal" – paragraph 3.'},
+ {q:'…what helps Noa do her best?',o:['1','2','3','4'],a:0,why:'"This helps her focus and do her best." – paragraph 1.'},
+ {q:'…Noa\'s advice to young players?',o:['1','2','3','4'],a:3,why:'Her words in quotation marks – paragraph 4.'},
+ {q:'…who helped Noa get better every day?',o:['1','2','3','4'],a:1,why:'"with her coach every day" – paragraph 2.'}
+],$('#paraList'),'p');
+
+// ---------- context
+mc([
+ {q:'"This helps her focus." What does "This" mean?',o:['her wheelchair','thinking only about the game','her basketball team'],a:1,why:'"This" goes back to the sentence before: she thinks only about the game.',hint:'"This" points back to the sentence before it.'},
+ {q:'"Noa was slow and couldn\'t throw the ball to the basket." This shows that at the beginning, basketball was…',o:['easy for Noa','hard for Noa','boring for Noa'],a:1,why:'She was slow and couldn\'t throw – it was hard.'},
+ {q:'"…and became better." Why did Noa become better?',o:['She got a new wheelchair.','She practiced every day with her coach.','She travelled to many countries.'],a:1,why:'The sentence says: she practiced her technique with her coach every day.'},
+ {q:'"She dreams of the Paralympic Games." This means she…',o:['already played in the Paralympic Games','hopes to play in the Paralympic Games one day','doesn\'t like the Paralympic Games'],a:1,why:'"dreams of" = hopes for something in the future.'},
+ {q:'"Don\'t give up." Noa means…',o:['Keep trying, even when it\'s hard.','Stop playing when you lose.','Give the ball to other players.'],a:0,why:'give up = לוותר. Don\'t give up = keep trying.'},
+ {q:'What is the main idea of the article?',o:['Basketball is a dangerous sport.','With effort, Noa became a top player after a hard time.','Wheelchair players can\'t win medals.'],a:1,why:'The story moves from a hard start to success through effort.'}
+],$('#ctxList'),'c');
+
+// ---------- Part 2
+mc([
+ {q:'1. The magic show was … ! I loved it.',o:['amazing','short','bad'],a:0},
+ {q:'2. Every country has its own … .',o:['map','flag','dream'],a:1},
+ {q:'3. I want to … the chess club.',o:['imagine','join','train'],a:1},
+ {q:'4. You can improve your swimming … with practice.',o:['excitement','prove','technique'],a:2},
+ {q:'5. Don\'t … stones at the dog!',o:['throw','organize','score'],a:0},
+ {q:'6. Dana always gets 100. She is very … .',o:['wrong','fair','smart'],a:2},
+ {q:'7. Our team will … in the final.',o:['roll','compete','prove'],a:1},
+ {q:'8. Learning a language takes a lot of … .',o:['effort','love','competition'],a:0}
+],$('#p2a'),'a');
+const B=['Come and see!','Let\'s make a cake.','I can\'t stop watching.','Now I\'m OK.','What\'s wrong?'];
+dd([
+ {q:'I was scared <b>at first</b>. ___',a:B[3],why:'at first = בהתחלה'},
+ {q:'A big <b>event</b> is on Friday. ___',a:B[0],why:'event = אירוע'},
+ {q:'He <b>looks worried</b>. ___',a:B[4],why:'looks worried = נראה מודאג'},
+ {q:'I <b>have an idea</b>! ___',a:B[1],why:'have an idea = יש לי רעיון'},
+ {q:'The film is <b>exciting</b>. ___',a:B[2],why:'exciting = מרגש'}
+],$('#p2b'),'b',B);
+const C=['call','close','court','include','notes','point','top','towards'];
+dd([
+ {q:'My brother is a ___ player. He is the best in the league.',a:'top'},
+ {q:'The tennis ___ is wet.',a:'court'},
+ {q:'Please walk ___ the door.',a:'towards'},
+ {q:'I forgot my ___ at home, so I can\'t study.',a:'notes'},
+ {q:'The price ___ breakfast.',a:'include'},
+ {q:'Please ___ me tonight.',a:'call'},
+ {q:'We are best friends. We are very ___ .',a:'close'},
+ {q:'We need one more ___ to win.',a:'point'}
+],$('#p2c'),'k',C);
+
+// ---------- writing
+const ta=$('#essay');
+const ST=['I would like to try ','It looks fun because ','It is hard / easy because ','I think I will feel ','It is better than other sports because '];
+const WB=['try','look','exciting','practice','coach','enjoy'];
+$('#starters').innerHTML=ST.map(s=>`<button class="chip" data-t="${s}">${s.trim()}…</button>`).join('');
+$('#bank').innerHTML=WB.map(s=>`<button class="chip" data-t="${s} ">${s}</button>`).join('');
+const ins=e=>{const b=e.target.closest('.chip');if(!b)return;const v=ta.value,add=b.dataset.t;ta.value=v+(v&&!/\s$/.test(v)?' ':'')+add;ta.focus();chk()};
+$('#starters').onclick=ins;$('#bank').onclick=ins;
+const CK=[
+ ['20–30 words',t=>{const n=t.split(/\s+/).filter(Boolean).length;return n>=20&&n<=30}],
+ ['Starts with a capital letter',t=>/^[A-Z]/.test(t.trim())],
+ ['Every sentence starts with a capital letter',t=>t.trim()&&!/[.!?]\s+[a-z]/.test(t)],
+ ['Ends with a full stop . or !',t=>/[.!]$/.test(t.trim())],
+ ['"I" is always a capital',t=>t.trim()&&!/\bi\b/.test(t)],
+ ['Names a sport or game',t=>/\b(try|play)\b.+\w/i.test(t)],
+ ['Explains why (because)',t=>/because/i.test(t)],
+ ['Uses an adjective (fun, exciting, hard, easy, fast…)',t=>/\b(fun|exciting|hard|easy|fast|amazing|interesting|difficult|great|cool|happy|strong|new|dangerous)\b/i.test(t)],
+ ['Uses at least 2 words from the word bank',t=>WB.filter(x=>new RegExp('\\b'+x,'i').test(t)).length>=2]
+];
+function chk(){const t=ta.value,n=t.split(/\s+/).filter(Boolean).length;$('#wc').textContent=n;$('#wc').style.color=n>=20&&n<=30?'var(--ok)':n>30?'var(--no)':'';
+  $('#checks').innerHTML=CK.map(([l,f])=>`<li class="${f(t)?'ok':''}">${l}</li>`).join('');try{localStorage.setItem('noa-essay',t)}catch(e){}}
+try{ta.value=localStorage.getItem('noa-essay')||''}catch(e){}
+ta.oninput=chk;chk();
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(ta.value);toast('Copied!')}catch(e){toast('Select the text and copy it')}};
+
+upd();
+}
+</script>
+</body>
+</html>
