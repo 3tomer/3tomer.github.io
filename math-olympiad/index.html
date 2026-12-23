@@ -76,9 +76,12 @@ textarea{width:100%;display:block;line-height:1.5;resize:vertical}
 
 <div class="rec">
 <h2>Record yourself</h2>
-<p class="he">הקליטו את עצמכם קוראים את כל הקטע, ואז הקשיבו. ההקלטה נשארת רק במכשיר שלכם.</p>
+<p class="he">הקליטו את עצמכם קוראים את כל הקטע, ואז הקשיבו. ההקלטה נשארת במכשיר שלכם עד שאתם שולחים אותה.</p>
 <button class="btn main" id="start" type="button">Start recording</button>
-<div id="playback" hidden><audio id="player" controls></audio><a class="btn" id="save" style="display:inline-block;text-decoration:none">Save recording</a></div>
+<div id="playback" hidden><audio id="player" controls></audio><label for="who">Your name</label>
+<p><input type="text" id="who" maxlength="40" autocomplete="off" dir="auto"></p>
+<div class="row"><button class="btn main" id="send" type="button">Send to teacher</button><a class="btn" id="save" style="text-decoration:none">Save recording</a></div>
+<p class="he" style="margin:10px 0 0">כתבו את שמכם, לחצו על Send to teacher ובחרו את המורה בוואטסאפ או במייל. אם תענו קודם על השאלות ותבדקו אותן, גם הציון יישלח.</p></div>
 <p id="recMsg" role="status"></p>
 </div>
 </section>
@@ -171,7 +174,7 @@ lis.onclick=()=>{
 addEventListener('pagehide',hush);
 
 // record
-const start=$('#start'),msg=$('#recMsg'),live=$('#live');let mr,url,tick;
+const start=$('#start'),msg=$('#recMsg'),live=$('#live');let mr,url,tick,rec=null,score=null;
 start.onclick=async()=>{
   hush();$('#player').pause();msg.textContent='';
   if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){msg.textContent='This browser can’t record. Open the page in Chrome or Safari.';return}
@@ -185,7 +188,7 @@ start.onclick=async()=>{
       clearInterval(tick);stream.getTracks().forEach(t=>t.stop());live.hidden=true;start.disabled=false;
       if(!chunks.length){msg.textContent='Nothing was recorded. Try again.';return}
       const blob=new Blob(chunks,{type:mr.mimeType});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);
-      $('#player').src=url;$('#save').href=url;$('#save').download='math-olympiad-reading.'+(/mp4/.test(mr.mimeType)?'m4a':'webm');
+      rec=blob;$('#player').src=url;$('#save').href=url;$('#save').download=recName();
       $('#playback').hidden=false;start.textContent='Record again';msg.textContent='Your recording is ready.';
       $('.rec').scrollIntoView({block:'center'});
     };
@@ -198,6 +201,24 @@ start.onclick=async()=>{
   }
 };
 $('#stop').onclick=()=>{if(mr?.state==='recording')mr.stop()};
+
+// send: opens the device's share menu with the recording attached
+// the score is in the file name too, because some apps drop the message text when a file is shared
+function recName(){
+  const who=$('#who').value.trim().replace(/[^\p{L}\p{M}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'');
+  return ['math-olympiad',who,score===null?'':score+'-of-28'].filter(Boolean).join('-')+(/mp4/.test(rec.type)?'.m4a':'.webm');
+}
+$('#save').onclick=()=>{$('#save').download=recName()};
+$('#send').onclick=async()=>{
+  const who=$('#who').value.trim();
+  if(!who){msg.textContent='Write your name first.';$('#who').focus();return}
+  const file=new File([rec],recName(),{type:rec.type.split(';')[0]});
+  const data={files:[file],title:'The Math Olympiad',text:`${who} – The Math Olympiad, reading aloud.`+(score===null?'':` Score: ${score} out of 28.`)};
+  const manual=()=>{$('#save').click();msg.textContent='This device can’t open the share menu. The recording was saved as a file. Send that file to your teacher.'};
+  if(!navigator.canShare?.(data))return manual();
+  try{await navigator.share(data);msg.textContent='Done. Check in the app that the recording was sent.'}
+  catch(e){if(e.name==='AbortError')msg.textContent='Not sent. Tap “Send to teacher” to try again.';else manual()}
+};
 
 // check
 const form=$('#form'),val=n=>form.elements[n].value;
@@ -222,11 +243,12 @@ form.onsubmit=e=>{
     if(q.empty())put(k,'no','Not answered yet.');
     else if(q.test()){n++;put(k,'ok','Correct!'+(q.note?q.note():''))}
     else put(k,'no','Not yet. '+(typeof q.hint==='function'?q.hint():q.hint))}
+  score=n*4;
   $('#result').textContent=n===7?'28 out of 28 points. Excellent!':`${n*4} out of 28 points. Fix the red ones and check again.`;
   $('#reveal').hidden=n===7;
 };
 $('#reveal').onclick=()=>{for(const k in Q)if(Q[k].empty()||!Q[k].test())put(k,'no','Answer: '+Q[k].ans)};
-form.onreset=()=>{for(const k in Q)put(k,'','');$('#result').textContent='';$('#reveal').hidden=true;$$('.para').forEach(p=>p.classList.remove('hl'))};
+form.onreset=()=>{score=null;for(const k in Q)put(k,'','');$('#result').textContent='';$('#reveal').hidden=true;$$('.para').forEach(p=>p.classList.remove('hl'))};
 </script>
 </body>
 </html>
