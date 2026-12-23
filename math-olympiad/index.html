@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Math Olympiad – reading practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f4,#111613);--ink:light-dark(#18221c,#eaf1ec);--soft:light-dark(#55645b,#a3b2a9);--panel:light-dark(#fff,#1a211d);--line:light-dark(#c9d5cd,#39463e);--board:#1f4a38;--act:light-dark(#1f6a4b,#7fd3ab);--onact:light-dark(#fff,#0f2219);--chalk:light-dark(#fff0b8,#4a3f14);--mark:light-dark(#a87900,#f2cc5c);--ok:light-dark(#1d7a3a,#74dc92);--okl:light-dark(#e4f5e8,#173322);--no:light-dark(#b42323,#ff9a9a);--nol:light-dark(#fdeaea,#3a1c1c)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 Rubik,system-ui,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px}
+header{background:var(--board);color:#fff;border-bottom:8px solid #a9794a;padding:32px 0 28px}
+h1{font-size:clamp(34px,8vw,54px);line-height:1.08;margin:0 0 8px;font-weight:800;text-wrap:balance}
+header p{margin:0;color:#d5e6dc}
+h2{font-size:27px;line-height:1.2;margin:0 0 6px}
+main.wrap{padding-block:32px 110px}
+.he{direction:rtl;unicode-bidi:isolate;color:var(--soft);font-size:16px;margin:0 0 14px}
+header .he{color:#d5e6dc;margin:6px 0 0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.btn{min-height:46px;padding:8px 18px;border:2px solid var(--act);border-radius:10px;background:transparent;color:var(--act);font-weight:700;cursor:pointer}
+.btn.main{background:var(--act);color:var(--onact)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+[hidden]{display:none!important}
+.para{margin:18px 0;padding:4px 10px;border-radius:10px;scroll-margin-top:16px;transition:background .3s}
+.para small{display:block;color:var(--soft);font-size:14px;line-height:1.6}
+.para p{margin:0}
+.para.hl{background:var(--chalk)}
+.g{display:inline;border:0;background:none;padding:0;border-bottom:2px dotted var(--mark);cursor:pointer;line-height:inherit}
+.g[aria-expanded=true]{background:var(--chalk)}
+#tip{position:absolute;z-index:9;background:var(--board);color:#fff;padding:7px 14px;border-radius:9px;font-size:19px;font-weight:500;direction:rtl;box-shadow:0 5px 18px rgb(0 0 0/.3)}
+.rec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:26px 0 44px}
+.rec audio{width:100%;margin:14px 0 10px;display:block}
+#recMsg{margin:10px 0 0;font-size:16px}
+#live{position:fixed;inset:auto 0 0;background:#8f1d1d;color:#fff;padding:10px 0 max(10px,env(safe-area-inset-bottom));z-index:8}
+#live .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#live .btn{background:#fff;color:#8f1d1d;border-color:#fff}
+#time{font-variant-numeric:tabular-nums}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:22px 0}
+legend{float:left;width:100%;padding:0;font-weight:700;margin-bottom:6px}
+legend+*{clear:both}
+.lines{border:0;background:none;padding:4px 0;color:var(--act);text-decoration:underline;text-underline-offset:3px;font-size:16px;cursor:pointer}
+fieldset p{margin:0 0 10px}
+.opt{display:flex;gap:12px;align-items:center;min-height:46px;padding:7px 14px;margin:0 0 8px;border:2px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer}
+.opt:has(:checked){border-color:var(--act)}
+.opt input{width:20px;height:20px;flex:none;accent-color:var(--act);margin:0}
+.yn{display:flex;gap:10px}.yn .opt{flex:0 1 130px}
+input[type=text],textarea{background:var(--panel);border:2px solid var(--line);border-radius:9px;min-height:44px;padding:5px 11px}
+input[type=text]{width:180px;max-width:100%;margin:2px 4px}
+textarea{width:100%;display:block;line-height:1.5;resize:vertical}
+.fb{border-radius:9px;padding:0 12px;font-size:16px}
+.fb:not(:empty){padding:8px 12px;margin-top:10px}
+.fb.ok{background:var(--okl);color:var(--ok)}.fb.no{background:var(--nol);color:var(--no)}
+#result{font-size:21px;font-weight:700;margin:16px 0 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>The Math Olympiad</h1>
+<p>Read the passage and answer question 1 (items a–g). 28 points.</p>
+<p class="he">קראו את הקטע וענו על שאלה 1, סעיפים a–g. ‏4 נקודות לכל תשובה נכונה.</p>
+</div></header>
+
+<main class="wrap">
+<!--PHOTO-->
+<section aria-labelledby="hRead">
+<h2 id="hRead">Read the passage</h2>
+<p class="he">לחצו על מילה עם קו מנוקד כדי לראות את התרגום.</p>
+<button class="btn" id="listen" type="button">Listen to the text</button>
+<div id="passage"></div>
+
+<div class="rec">
+<h2>Record yourself</h2>
+<p class="he">הקליטו את עצמכם קוראים את כל הקטע, ואז הקשיבו. ההקלטה נשארת רק במכשיר שלכם.</p>
+<button class="btn main" id="start" type="button">Start recording</button>
+<div id="playback" hidden><audio id="player" controls></audio><a class="btn" id="save" style="display:inline-block;text-decoration:none">Save recording</a></div>
+<p id="recMsg" role="status"></p>
+</div>
+</section>
+
+<section aria-labelledby="hQ">
+<h2 id="hQ">Answer the questions</h2>
+<p class="he">לחצו על מספרי השורות כדי לחזור לחלק המתאים בקטע.</p>
+<form id="form" autocomplete="off" novalidate>
+<fieldset data-q="a"><legend>1(a) Circle the correct answer.</legend>
+<p>The Math Olympiad takes place (–). <button type="button" class="lines" data-p="0">(lines 1-7)</button></p>
+<label class="opt"><input type="radio" name="a" value="i">i) in the same country every year</label>
+<label class="opt"><input type="radio" name="a" value="ii">ii) in a different place once a year</label>
+<label class="opt"><input type="radio" name="a" value="iii">iii) in 80 countries every year</label>
+<div class="fb"></div></fieldset>
+
+<fieldset data-q="b"><legend>1(b) Complete the sentence.</legend>
+<p>The competitors answer <input type="text" name="b" aria-label="Missing word" autocapitalize="off" spellcheck="false"> questions in the competition. <button type="button" class="lines" data-p="0">(lines 1-7)</button></p>
+<div class="fb"></div></fieldset>
+
+<fieldset data-q="c"><legend>1(c) Complete the sentence.</legend>
+<p>All the best competitors get <input type="text" name="c" aria-label="Missing word" autocapitalize="off" spellcheck="false">. <button type="button" class="lines" data-p="0">(lines 1-7)</button></p>
+<div class="fb"></div></fieldset>
+
+<fieldset data-q="d"><legend>1(d) Complete the sentence.</legend>
+<p>Name TWO ways in which Israeli competitors prepare for the Math Olympiad. <button type="button" class="lines" data-p="1">(lines 8-11)</button></p>
+<p>Competitors go to <input type="text" name="d1" aria-label="First way" autocapitalize="off" spellcheck="false"> and <input type="text" name="d2" aria-label="Second way" autocapitalize="off" spellcheck="false">.</p>
+<div class="fb"></div></fieldset>
+
+<fieldset data-q="e"><legend>1(e) Copy the sentence which shows that the Israeli competitors are very good.</legend>
+<p><button type="button" class="lines" data-p="1">(lines 8-11)</button></p>
+<textarea name="e" rows="3" aria-label="Your sentence" spellcheck="false"></textarea>
+<div class="fb"></div></fieldset>
+
+<fieldset data-q="f"><legend>1(f) Circle the correct answer, YES or NO.</legend>
+<p>Professor Giron prepares the Israeli competitors. <button type="button" class="lines" data-p="2">(lines 12-14)</button></p>
+<div class="yn"><label class="opt"><input type="radio" name="f" value="yes">YES</label><label class="opt"><input type="radio" name="f" value="no">NO</label></div>
+<div class="fb"></div></fieldset>
+
+<fieldset data-q="g"><legend>1(g) Complete the sentence.</legend>
+<p>Professor Giron says that the Math Olympiad is about excellence, not just <input type="text" name="g" aria-label="Missing word" autocapitalize="off" spellcheck="false">. <button type="button" class="lines" data-p="2">(lines 12-14)</button></p>
+<div class="fb"></div></fieldset>
+
+<div class="row"><button class="btn main">Check my answers</button><button class="btn" type="button" id="reveal" hidden>Show the answers</button><button class="btn" type="reset">Start again</button></div>
+<p id="result" role="status"></p>
+</form>
+</section>
+</main>
+<div id="live" hidden><div class="wrap"><span>Recording <span id="time">0:00</span></span><button class="btn" id="stop" type="button">Stop</button></div></div>
+<div id="tip" role="status" hidden></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// [text|translation] marks the challenging words; only these can be translated
+const TEXT=[
+['Lines 1–7','The Math Olympiad, an [international|בינלאומית] [competition|תחרות] in mathematics, [takes place|מתקיימת] in a different country every year. [Youngsters|בני נוער, צעירים] from about 80 countries around the world [take part|משתתפים] in a friendly, but difficult, competition. Many countries [spend|מוציאים, משקיעים] a lot of time and money on [preparing|הכנה של] the young [competitors|מתחרים]. The competition [lasts|נמשכת] for two days. On each day, the competitors get three questions, which they must answer in four and a half hours. The winners get gold, silver and bronze medals.'],
+['Lines 8–11','Israel started sending teams to the Math Olympiad in 1979. The team members take part in a special project, which [includes|כולל] [workshops|סדנאות], [training camps|מחנות אימונים] and [individual|אישית, עצמאית] work. In the past few years the Israeli team has done very well, [beating|תוך שהיא מנצחת] teams from England, France, Australia and Canada.'],
+['Lines 12–14','Professor Shai Giron from Haifa University is the [coach|מאמן] of the Israeli team. He says that the competition isn’t only about winning. It’s also about [excellence|הצטיינות, מצוינות]. He feels it is important to hear about people who are [excellent|מצטיינים] in math, too.']];
+const RE=/\[([^|\]]+)\|([^\]]+)\]/g;
+$('#passage').innerHTML=TEXT.map(([l,t],i)=>`<div class="para" id="p${i}"><small>${l}</small><p>${t.replace(RE,'<button type="button" class="g" aria-expanded="false" data-he="$2">$1</button>')}</p></div>`).join('');
+
+// translation bubble
+const tip=$('#tip');let open=null;
+function closeTip(){if(open)open.setAttribute('aria-expanded','false');open=null;tip.hidden=true}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('.g'),same=g===open;closeTip();
+  if(!g||same)return;
+  open=g;g.setAttribute('aria-expanded','true');tip.textContent=g.dataset.he;tip.hidden=false;
+  const r=g.getClientRects()[0],w=tip.offsetWidth,h=tip.offsetHeight,vw=document.documentElement.clientWidth;
+  tip.style.left=Math.max(8,Math.min(vw-w-8,r.left+r.width/2-w/2))+'px';
+  tip.style.top=scrollY+(r.top>h+8?r.top-h-5:r.bottom+5)+'px';
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTip()});
+addEventListener('resize',closeTip);
+
+// back to the relevant lines
+$$('.lines').forEach(b=>b.onclick=()=>{const p=$('#p'+b.dataset.p);$$('.para').forEach(x=>x.classList.toggle('hl',x===p));p.scrollIntoView({block:'center'})});
+
+// listen: one sentence at a time, because long utterances get cut off in some browsers
+const lis=$('#listen'),syn=window.speechSynthesis;let run=0;
+if(!syn)lis.hidden=true;
+function hush(){run++;if(syn)syn.cancel();lis.textContent='Listen to the text'}
+lis.onclick=()=>{
+  if(lis.textContent!=='Listen to the text')return hush();
+  hush();const id=run,parts=TEXT.flatMap(([,t])=>t.replace(RE,'$1').match(/[^.]+\./g)).map(s=>s.trim());
+  lis.textContent='Stop listening';let i=0;
+  const voice=syn.getVoices().find(v=>/^en[-_](US|GB)/.test(v.lang));
+  (function next(){if(id!==run)return;if(i>=parts.length)return hush();
+    const u=new SpeechSynthesisUtterance(parts[i++]);u.lang='en-US';if(voice)u.voice=voice;u.rate=.85;u.onend=next;u.onerror=()=>{if(id===run)hush()};syn.speak(u)})();
+};
+addEventListener('pagehide',hush);
+
+// record
+const start=$('#start'),msg=$('#recMsg'),live=$('#live');let mr,url,tick;
+start.onclick=async()=>{
+  hush();$('#player').pause();msg.textContent='';
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){msg.textContent='This browser can’t record. Open the page in Chrome or Safari.';return}
+  start.disabled=true;let stream;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const type=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+    const chunks=[];mr=new MediaRecorder(stream,type?{mimeType:type}:{});
+    mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    mr.onstop=()=>{
+      clearInterval(tick);stream.getTracks().forEach(t=>t.stop());live.hidden=true;start.disabled=false;
+      if(!chunks.length){msg.textContent='Nothing was recorded. Try again.';return}
+      const blob=new Blob(chunks,{type:mr.mimeType});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);
+      $('#player').src=url;$('#save').href=url;$('#save').download='math-olympiad-reading.'+(/mp4/.test(mr.mimeType)?'m4a':'webm');
+      $('#playback').hidden=false;start.textContent='Record again';msg.textContent='Your recording is ready.';
+      $('.rec').scrollIntoView({block:'center'});
+    };
+    mr.start(1000);
+    const t0=Date.now(),show=()=>{const s=Math.floor((Date.now()-t0)/1000);$('#time').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+    show();tick=setInterval(show,500);live.hidden=false;$('#p0').scrollIntoView({block:'start'});
+  }catch(e){
+    stream?.getTracks().forEach(t=>t.stop());start.disabled=false;
+    msg.textContent=e.name==='NotAllowedError'?'The microphone is blocked. Allow it in the browser settings and try again.':'The microphone didn’t start. Check that one is connected and try again.';
+  }
+};
+$('#stop').onclick=()=>{if(mr?.state==='recording')mr.stop()};
+
+// check
+const form=$('#form'),val=n=>form.elements[n].value;
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+const SENT='In the past few years the Israeli team has done very well, beating teams from England, France, Australia and Canada.';
+function dist(a,b){let p=b.map((_,i)=>i+1);p.unshift(0);a.forEach((x,i)=>{const c=[i+1];b.forEach((y,j)=>c.push(Math.min(p[j+1]+1,c[j]+1,p[j]+(x===y?0:1))));p=c});return p[b.length]}
+const Q={
+ a:{ans:'ii) in a different place once a year',empty:()=>!val('a'),test:()=>val('a')==='ii',hint:'Look for “every year” in the first sentence.'},
+ b:{ans:'six',empty:()=>!val('b').trim(),test:()=>/^(six|6)( questions)?$/.test(norm(val('b'))),hint:'How many days? How many questions on each day?'},
+ c:{ans:'medals',empty:()=>!val('c').trim(),test:()=>/^((gold|silver|bronze|and|or) )*medals$/.test(norm(val('c'))),hint:'What do the winners get? Check your spelling too.'},
+ d:{ans:'workshops and training camps',empty:()=>!val('d1').trim()||!val('d2').trim(),
+   test:()=>[val('d1'),val('d2')].map(norm).sort().join()==='training camps,workshops',
+   hint:()=>/individual/.test(norm(val('d1')+' '+val('d2')))?'Individual work is in the text, but it isn’t a place you “go to”. Find the other two.':'Look after the word “includes”. Which two things can you go to?'},
+ e:{ans:SENT,empty:()=>!val('e').trim(),test:()=>dist(norm(val('e')).split(' '),norm(SENT).split(' '))<=2,
+   note:()=>norm(val('e'))===norm(SENT)?'':' Check your copying, there is a small mistake. The sentence is: '+SENT,hint:'Copy one full sentence. Look for “very well”.'},
+ f:{ans:'YES. He is the coach of the team.',empty:()=>!val('f'),test:()=>val('f')==='yes',hint:'What is Professor Giron’s job on the team?'},
+ g:{ans:'winning',empty:()=>!val('g').trim(),test:()=>/^(about )?winning$/.test(norm(val('g'))),hint:'Find “isn’t only about…”.'}};
+function put(k,c,t){const f=$(`[data-q=${k}] .fb`);f.className='fb '+c;f.textContent=t}
+form.onsubmit=e=>{
+  e.preventDefault();let n=0;
+  for(const k in Q){const q=Q[k];
+    if(q.empty())put(k,'no','Not answered yet.');
+    else if(q.test()){n++;put(k,'ok','Correct!'+(q.note?q.note():''))}
+    else put(k,'no','Not yet. '+(typeof q.hint==='function'?q.hint():q.hint))}
+  $('#result').textContent=n===7?'28 out of 28 points. Excellent!':`${n*4} out of 28 points. Fix the red ones and check again.`;
+  $('#reveal').hidden=n===7;
+};
+$('#reveal').onclick=()=>{for(const k in Q)if(Q[k].empty()||!Q[k].test())put(k,'no','Answer: '+Q[k].ans)};
+form.onreset=()=>{for(const k in Q)put(k,'','');$('#result').textContent='';$('#reveal').hidden=true;$$('.para').forEach(p=>p.classList.remove('hl'))};
+</script>
+</body>
+</html>
