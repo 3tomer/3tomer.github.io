@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Short a, long a</title>
+<meta name="claude:search" content="An interactive phonics exercise on the short a and long a (magic e) sounds in English. The learner adds a silent e to change words, listens and sorts, picks the word they hear, builds words from letter tiles and completes sentences. Big letters on yellow and blue fields, with spoken words and Hebrew meanings. Also: vowel sounds practice, CVC and CVCe reading game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14151c);--ink:light-dark(#15161d,#f4f4f7);--soft:light-dark(#efeff3,#282a35);--line:light-dark(#83858f,#8b8e9c);--yes:light-dark(#0b6b3a,#74dda3);--no:light-dark(#b3261e,#ffaaa2);--s:#ffd23f;--l:#1f4fe0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Lexend,Verdana,sans-serif;overflow-x:clip}
+button{font:600 17px/1.25 Lexend,Verdana,sans-serif;color:inherit;min-height:48px;padding:10px 18px;border:2px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:4px solid light-dark(#15161d,#fff);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.short{background:var(--s);color:#15161d}.long{background:var(--l);color:#fff}
+.wrap{max-width:820px;margin:auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding-block:18px 12px}h1{font-size:32px;line-height:1.05;margin:0 0 12px;font-weight:800}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+nav button{padding:6px 2px;font-size:14px;border-color:transparent;background:var(--soft)}
+nav button[aria-current]{background:var(--ink);color:var(--bg)}
+nav button.done::after{content:"✓";margin-inline-start:4px}
+</style>
+<header class="wrap"><h1>Short a, long a</h1><nav id="nav" aria-label="Steps"></nav></header>
+<style>
+#field{transition:background .3s;padding:22px 16px;min-height:310px;display:grid;align-content:center;justify-items:center;text-align:center;gap:14px;background:var(--soft)}
+#field.short{background:var(--s)}#field.long{background:var(--l)}
+#field p{margin:0;max-width:34ch}
+.word{font-weight:800;font-size:clamp(64px,21vw,150px);line-height:1.1;white-space:nowrap}
+.word.m{font-size:clamp(46px,14vw,92px)}
+.word b{display:inline-block;transition:transform .3s,margin .3s;font-weight:800}
+.word .L{transform:scaleX(1.6);margin:0 .19em}
+.word i{font-style:normal;opacity:.6}
+.he{font-size:20px}.q{font-size:21px;font-weight:600}
+.sent{font-size:clamp(23px,6vw,34px);font-weight:600;line-height:1.35}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#field .row button{background:#fff;color:#15161d;border-color:#15161d}
+#tray{min-height:92px;min-width:min(260px,80vw);border-bottom:4px solid currentColor;font-size:60px;font-weight:800;letter-spacing:.06em}
+#act{padding-block:16px 40px;display:grid;gap:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two button{min-height:84px;font-size:24px}.two small{display:block;font-size:15px;font-weight:400}
+.two .short,.two .long{border-color:transparent}
+.tile{min-width:58px;min-height:58px;font-size:28px;padding:4px 12px}
+#fb{min-height:52px;margin:0;font-weight:600;text-align:center}#fb.y{color:var(--yes)}#fb.n{color:var(--no)}
+#bar{height:8px;background:var(--soft)}#bar div{height:100%;background:var(--ink);width:0;transition:width .3s}
+#mute{margin:0;font-size:15px;text-align:center}
+</style>
+<main>
+<div id="bar" aria-hidden="true"><div></div></div>
+<section id="field"></section>
+<section class="wrap" id="act">
+<p id="fb" role="status"></p><div id="ctl"></div>
+<p id="mute" hidden>There is no sound on this device. Ask someone to read the word to you. <button id="show">Show the word</button></p>
+</section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const HE={cap:'כובע מצחייה',cape:'גלימה',tap:'ברז',tape:'סרט דביק',mad:'כועס',made:'הכין, עשה',hat:'כובע',hate:'לשנוא',plan:'תוכנית',plane:'מטוס',rat:'חולדה',rate:'קצב, דירוג',scrap:'פיסה קטנה',scrape:'לגרד, לשפשף',at:'ב־, אצל',ate:'אכל',cat:'חתול',map:'מפה',sad:'עצוב',black:'שחור',bad:'רע',trap:'מלכודת',back:'גב, אחורה',cake:'עוגה',game:'משחק',lake:'אגם',name:'שם',face:'פנים',snake:'נחש',race:'מירוץ',late:'מאוחר'};
+const PAIRS=['cap','tap','mad','hat','plan','rat','scrap','at'];
+const SHORT=['cat','map','sad','hat','black','bad','trap','back'],LONG=['cake','game','lake','name','face','snake','race','late'];
+const BUILD=['tap','tape','map','lake','bad','game','trap','snake'];
+const SENT=[['The sun is strong, so I wear a baseball _.','cap'],['The superhero flies with a long red _ on his back.','cape'],['We flew to London in a _.','plane'],['First we make a _, then we start.','plan'],['Fix the torn paper with _.','tape'],['Water is coming out of the _.','tap'],['Mom was _ because I broke the window.','mad'],['Yesterday my sister _ a cake.','made'],['I _ getting up early!','hate'],['He has a _ on his head.','hat']];
+const STEPS=['Magic e','Listen','Choose','Build','Read'];
+const isL=w=>w.endsWith('e'),other=w=>isL(w)?w.slice(0,-1):w+'e';
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const show=(w,c='')=>{const k=w.indexOf('a'),e=isL(w);return `<div class="word ${c}" dir="ltr" lang="en" aria-label="${w}">${w.slice(0,k)}<b class="${e?'L':''}">a</b>${e?w.slice(k+1,-1)+'<i>e</i>':w.slice(k+1)}</div>`};
+const he=w=>`<p class="he" dir="rtl" lang="he">${HE[w]}</p>`;
+
+let S={step:0,pair:0,e:false,q:[],n:0,miss:[],ok:false,wrong:[],opts:[],tray:[],done:[],end:false,total:0,peek:false};
+try{S.done=JSON.parse(localStorage.getItem('sala-done'))||[]}catch(x){}
+
+let quiet=false,timer;
+const noSound=()=>{quiet=true;muteLine()};
+const synth=window.speechSynthesis;
+const say=(t,rate=.8)=>{
+  if(!synth||!window.SpeechSynthesisUtterance)return noSound();
+  try{
+    clearTimeout(timer);synth.cancel();
+    const u=new SpeechSynthesisUtterance(t),v=synth.getVoices();
+    u.lang='en-US';u.rate=rate;
+    const pick=v.find(x=>/en[-_]US/i.test(x.lang)&&/Samantha|Google|Natural/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang));
+    if(pick)u.voice=pick;
+    u.onstart=()=>{clearTimeout(timer);quiet=false;muteLine()};
+    u.onerror=x=>{if(!/interrupted|canceled/.test(x.error)){clearTimeout(timer);noSound()}};
+    window._u=u;synth.speak(u);timer=setTimeout(noSound,3500);
+  }catch(x){noSound()}
+};
+if(synth)synth.getVoices();
+const cur=()=>S.q[S.n];
+const target=()=>S.step===4?SENT.find(x=>x[1]===cur())[1]:cur();
+const muteLine=()=>{$('mute').hidden=!(quiet&&S.step>0&&S.step<4&&!S.end&&!S.ok&&!S.peek)};
+const fb=(t='',c='')=>{$('fb').textContent=t;$('fb').className=c};
+
+const start=(step,words)=>{
+  const q=words||[null,()=>mix([...mix(SHORT).slice(0,5),...mix(LONG).slice(0,5)]),()=>mix(mix(PAIRS).map((w,i)=>i%2?w+'e':w)),()=>mix(BUILD),()=>mix(SENT.map(x=>x[1])).slice(0,8)][step]?.()||[];
+  Object.assign(S,{step,q,n:0,miss:[],end:false,total:q.length});
+  fresh();draw();fb();if(step>0&&step<4)say(cur());
+};
+const fresh=()=>{
+  const w=cur();Object.assign(S,{ok:false,wrong:[],tray:[],peek:false,opts:[]});
+  if(S.step===2||S.step===4)S.opts=mix([w,other(w)]);
+  if(S.step===3)S.opts=mix([...new Set(isL(w)?[...w,'o']:[...w,'e','o'])]);
+};
+const finish=()=>{S.end=true;if(!S.done.includes(S.step))S.done.push(S.step);try{localStorage.setItem('sala-done',JSON.stringify(S.done))}catch(x){}draw();fb()};
+const next=()=>{S.n++;if(S.n>=S.q.length)return finish();fresh();draw();fb();if(S.step<4)say(cur())};
+const why=w=>isL(w)?`Yes! ${w}: the e is silent, and a says its name.`:`Yes! ${w}: no e at the end, so a is short, like in cat.`;
+const right=()=>{S.ok=true;draw();fb(why(cur()),'y');say(S.step===4?SENT.find(x=>x[1]===cur())[0].replace('_',cur()):cur());$('next')?.focus({preventScroll:true})};
+const wrong=(x,t)=>{
+  const w=cur();S.wrong.push(x);
+  if(!S.miss.includes(w)){S.miss.push(w);S.q.push(w)}
+  draw();fb(t,'n');if(S.step<4)say(w,.55);
+};
+
+const draw=()=>{
+  const F=$('field'),C=$('ctl');
+  $('nav').innerHTML=STEPS.map((s,i)=>`<button data-step="${i}" class="${S.done.includes(i)?'done':''}" ${i===S.step?'aria-current="step"':''}>${s}</button>`).join('');
+  document.querySelector('#bar div').style.width=(S.step===0?0:S.end?100:100*(S.n+(S.ok?1:0))/S.q.length)+'%';
+  F.className='';muteLine();
+  if(S.step===0){
+    const w=PAIRS[S.pair]+(S.e?'e':'');
+    F.className=S.e?'long':'short';
+    F.innerHTML=show(w)+he(w)+`<p class="q">${S.e?'Long a. The e is silent. The a says its name: A!':'Short a, like in cat.'}</p><div class="row"><button data-do="say">Hear it</button><button data-do="both">Hear both words</button></div>`;
+    C.innerHTML=`<div class="row" style="margin-bottom:14px"><button class="go" data-do="flip" id="flip" style="font-size:21px;min-height:60px">${S.e?'Take the e away':'Add the magic e'}</button></div><div class="row">${PAIRS.map((p,i)=>`<button data-pair="${i}" ${i===S.pair?'class="go" aria-pressed="true"':'aria-pressed="false"'}>${p}</button>`).join('')}</div><div class="row" style="margin-top:22px"><button data-do="toListen">I’m ready: go to Listen</button></div>`;
+    return;
+  }
+  if(S.end){
+    const good=S.total-S.miss.length;
+    F.innerHTML=`<p class="q" style="font-size:30px">${good} of ${S.total} right the first time</p>`+(S.miss.length?`<p>Say these words out loud. Tap to hear them.</p><div class="row">${S.miss.map(w=>`<button data-say="${w}">${w}</button>`).join('')}</div>`:'<p>You got every word. Great listening and reading!</p>');
+    C.innerHTML=`<div class="row">${S.miss.length?'<button data-do="misses">Practise these words</button>':''}<button data-do="again">Play again</button>${S.step<4?`<button class="go" data-do="nextstep">Next: ${STEPS[S.step+1]}</button>`:'<button class="go" data-do="home">Back to Magic e</button>'}</div>`;
+    return;
+  }
+  const w=cur(),hear='<div class="row"><button data-do="say">Hear it</button><button data-do="slow">Hear it slowly</button></div>',nx='<div class="row"><button class="go" id="next" data-do="next">Next</button></div>';
+  if(S.ok){
+    F.className=isL(w)?'long':'short';
+    F.innerHTML=(S.step===4?`<p class="sent">${SENT.find(x=>x[1]===w)[0].replace('_',`<u>${w}</u>`)}</p>`:'')+show(w,S.step===4?'m':'')+he(w)+`<div class="row"><button data-do="say">Hear it</button>${PAIRS.includes(w)||PAIRS.includes(w.slice(0,-1))?'<button data-do="both">Hear both words</button>':''}</div>`;
+    C.innerHTML=nx;return;
+  }
+  const peek=S.peek?`<p class="q">${w}</p>`:'';
+  const opts=`<div class="two">${S.opts.map(o=>`<button data-opt="${o}" ${S.wrong.includes(o)?'disabled':''}>${o}</button>`).join('')}</div>`;
+  if(S.step===1){
+    F.innerHTML=`<p class="q">Listen. Is the a short or long?</p>${hear}${peek}`;
+    C.innerHTML=`<div class="two"><button class="short" data-opt="s" ${S.wrong.includes('s')?'disabled':''}>Short a<small>like cat</small></button><button class="long" data-opt="l" ${S.wrong.includes('l')?'disabled':''}>Long a<small>like cake</small></button></div>`;
+  }else if(S.step===2){
+    F.innerHTML=`<p class="q">Which word do you hear?</p>${hear}${peek}`;C.innerHTML=opts;
+  }else if(S.step===3){
+    F.innerHTML=`<p class="q">Build the word you hear.</p>${hear}${he(w)}${peek}<div id="tray" dir="ltr" aria-label="Your word">${S.tray.map(i=>S.opts[i]).join('')}</div>`;
+    C.innerHTML=`<div class="row" dir="ltr">${S.opts.map((o,i)=>`<button class="tile" data-tile="${i}" ${S.tray.includes(i)?'disabled':''}>${o}</button>`).join('')}</div><div class="row" style="margin-top:14px"><button data-do="undo" ${S.tray.length?'':'disabled'}>Undo</button><button class="go" data-do="check" ${S.tray.length?'':'disabled'}>Check</button></div>`;
+  }else{
+    F.innerHTML=`<p class="q">Which word fits?</p><p class="sent">${SENT.find(x=>x[1]===w)[0].replace('_','_____')}</p>`;C.innerHTML=opts;
+  }
+};
+
+const acts={
+  say:()=>say(S.step===0?PAIRS[S.pair]+(S.e?'e':''):cur()),
+  slow:()=>say(cur(),.5),
+  both:()=>{const b=S.step===0?PAIRS[S.pair]:isL(cur())?other(cur()):cur();say(b+'. '+b+'e.',.7)},
+  flip:()=>{S.e=!S.e;draw();$('flip').focus({preventScroll:true});say(PAIRS[S.pair]+(S.e?'e':''))},
+  toListen:()=>{if(!S.done.includes(0))S.done.push(0);start(1)},
+  next,again:()=>start(S.step),nextstep:()=>start(S.step+1),home:()=>start(0),misses:()=>start(S.step,mix(S.miss)),
+  undo:()=>{S.tray.pop();draw()},
+  check:()=>{
+    const t=S.tray.map(i=>S.opts[i]).join(''),w=cur();
+    if(t===w)return right();
+    S.tray=[];
+    wrong(t,t===other(w)?(isL(w)?'Close! The a says its name. What goes at the end?':'Close! The a is short. Do you need the e?'):`You made “${t}”. Listen slowly and try again.`);
+  }
+};
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b||b.disabled)return;
+  const d=b.dataset;
+  if(b.id==='show'){S.peek=true;draw();return}
+  if(d.step)return start(+d.step);
+  if(d.say)return say(d.say);
+  if(d.pair){S.pair=+d.pair;S.e=false;draw();return say(PAIRS[S.pair])}
+  if(d.tile){S.tray.push(+d.tile);draw();return fb()}
+  if(d.opt){
+    const w=cur();
+    if(S.step===1)return d.opt===(isL(w)?'l':'s')?right():wrong(d.opt,isL(w)?'Listen again. The a says its name, like in cake.':'Listen again. The a is quick, like in cat.');
+    return d.opt===w?right():wrong(d.opt,S.step===4?`“${d.opt}” does not fit here. Read the sentence again.`:isL(w)?'Listen again. The a says its name. Which word has the magic e?':'Listen again. The a is short. Which word has no e?');
+  }
+  if(d.do)acts[d.do]();
+});
+const boot=d=>{if(d&&d.S)S=d.S;draw()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S}));
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script></body></html>
