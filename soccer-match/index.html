@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Soccer word match</title>
+<meta name="claude:search" content="A picture matching game for soccer (football) vocabulary in English. The player taps a picture and then its meaning, shown in Hebrew, in simple English, or as the English word. It has four topic sets and a mixed set of 19 words, a scoreboard, practice for missed words and a picture word list. It looks like a striped green pitch with white chalk lines.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{--grass:#1f8a46;--grass2:#1b7d3e;--deep:#0c4a24;--ink:#12261a;--red:#d3222e;--sun:#ffd52e;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:repeating-linear-gradient(180deg,var(--grass) 0 90px,var(--grass2) 90px 180px);color:#fff;font:16px/1.4 Rubik,Arial,sans-serif;overflow-x:clip}
+main,header>div{max-width:860px;margin:auto;padding-inline:16px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);padding-block:4px 12px}
+header>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;font-size:clamp(26px,6vw,42px);line-height:1.05;font-weight:800}
+.ttl a{display:inline-block;color:#fff;font-weight:500;font-size:16px;text-decoration:none;padding:8px 8px 8px 0}
+.board{display:flex;background:#1a0507;border-radius:8px;padding:6px 4px;text-align:center;flex:none}
+.board div{padding:0 10px;font-size:13px}.board b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--sun)}
+</style>
+<header><div><div class="ttl"><a href="../">‹ All games</a><h1>Soccer word match</h1></div>
+<div class="board"><div><b id="goals">0/0</b>matched</div><div><b id="miss">0</b>misses</div></div></div></header>
+<main>
+<style>
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pick button{background:var(--deep);padding:8px 13px;border-radius:22px;font-weight:500;font-size:15px}
+.pick button[aria-pressed=true]{background:#fff;color:var(--ink)}
+#say{min-height:30px;margin:12px 0 8px;font-size:18px;font-weight:700}
+</style>
+<div class="pick" id="sets" role="group" aria-label="Word set"></div>
+<div class="pick" id="modes" role="group" aria-label="Match pictures to"></div>
+<p id="say" aria-live="polite">Tap a picture, then tap its meaning.</p>
+<style>
+#play{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(34px,10vw,110px);row-gap:10px;grid-auto-rows:1fr}
+#play>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.c{display:flex;align-items:center;background:#fff;color:var(--ink);border-radius:12px;overflow:hidden;padding:0;box-shadow:0 4px 0 var(--deep);width:100%;text-align:center}
+.p{flex-direction:column}.p svg,.list svg{display:block;width:100%;background:#bfe6fb}
+.p span{padding:5px 6px 6px;font-weight:700;font-size:15px;line-height:1.15;flex:1;display:grid;place-items:center}
+.m{justify-content:center;padding:8px 10px;font-weight:500;font-size:16px;line-height:1.3}
+.m.he{font-size:21px;font-weight:700}.m.word{font-size:19px;font-weight:700}
+.c[aria-pressed=true]{outline:5px solid var(--sun)}
+.c.ok{box-shadow:none;cursor:default}.m.ok{background:#d9f5cf}
+.c.bad{animation:no .35s;outline:5px solid var(--red)}
+@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@media(max-width:639px){#play{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:30px;row-gap:8px}.p{flex-direction:row}.p svg{width:52%;flex:none}.p span{font-size:14px;padding:4px}.m{font-size:15px;padding:6px;line-height:1.2}.m.he{font-size:18px}.m.word{font-size:15px}.pick{gap:5px;margin-top:8px}.pick button{padding:6px 10px;font-size:14px}#say{margin:8px 0 6px;font-size:16px;min-height:24px}h1{font-size:24px}}
+@media(min-width:640px){.p{flex-direction:row}.p svg{width:55%;flex:none}.p span{font-size:19px;padding:8px}.m{font-size:18px}.m.he{font-size:26px}}
+#end{background:#fff;color:var(--ink);border-radius:16px;padding:24px 20px;box-shadow:0 6px 0 var(--deep)}
+#end h2{margin:0 0 6px;font-size:36px;line-height:1.05}#end p{margin:0 0 14px;font-size:18px}
+.go{display:flex;flex-wrap:wrap;gap:10px}.go button{background:var(--grass2);color:#fff;font-weight:700;padding:10px 18px;border-radius:10px}.go button:first-child{background:var(--red)}
+</style>
+<div id="play"></div>
+<div id="end" hidden></div>
+<style>
+details{margin:28px 0 36px}summary{cursor:pointer;font-weight:700;font-size:20px;padding:10px 0;min-height:44px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.list article{background:#fff;color:var(--ink);border-radius:12px;overflow:hidden}
+.list div{padding:10px 12px 12px;font-size:15px}.list b{display:block;font-size:18px}.list i{display:block;font-style:normal;font-weight:700;font-size:18px;color:#a8141f}
+</style>
+<details><summary>Word list: all 19 words</summary><div class="list" id="list"></div></details>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const R='#d3222e',W='#fff',Y='#ffd52e',G='#2c9c50',K='#222b33',S='#e9b48c',S2='#8d5a3a';
+const ln=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const box=(x,y,w,h,f,x2='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${x2}/>`;
+const dot=(x,y,r,f,x2='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${x2}/>`;
+const ARMS={down:['M-12-56L-18-34','M12-56L18-34'],up:['M-12-56L-21-80','M12-56L21-80'],wide:['M-12-56L-32-62','M12-56L32-62'],card:['M-12-56L-18-34','M12-56L18-84'],point:['M-12-56L-18-34','M12-56L36-60'],cross:['M-12-55L-15-44L7-42','M12-55L15-46L-7-48']};
+// a person standing with feet at x,y
+const man=(x,y,s,o)=>{const a=ARMS[o.a||'down'],sk=o.k||S;
+ return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="20" ry="4" fill="#0003"/>`
+ +ln('M-6-32L-7-4',o.long?o.p:sk,8)+ln(o.kick?'M6-32L20-10':'M6-32L7-4',o.long?o.p:sk,8)
+ +(o.long?'':ln('M-7-15L-7-4',o.s||R,8)+(o.kick?'':ln('M7-15L7-4',o.s||R,8)))
+ +ln('M-7-2L-11-2',K,6)+ln(o.kick?'M21-8L27-11':'M7-2L11-2',K,6)
+ +a.map(d=>ln(d,o.a=='cross'||o.long?o.c:sk,7)).join('')
+ +`<path d="M-13-62Q0-66 13-62L12-30H-12Z" fill="${o.c}"/><path d="M4-64Q10-64 13-62L12-30H5Z" fill="#0002"/>`
+ +(o.long?'':box(-12,-36,24,13,o.p,'rx="2"'))
+ +dot(0,-74,10,sk)+`<path d="M-10-75Q-10-86 0-86Q10-86 10-75Q4-80-10-75Z" fill="${o.h||'#3b2417'}"/>`+dot(-3.5,-73,1.3,K)+dot(3.5,-73,1.3,K)+ln('M-3-69Q0-67 3-69',K,1.2)+(o.x||'')+'</g>'};
+const red={c:R,p:W},ball=(x,y,r)=>`<g transform="translate(${x} ${y}) scale(${r/20})"><circle r="20" fill="#fff" stroke="${K}" stroke-width="1.5"/><path d="M0-8L7.6-2.5L4.7 6.5H-4.7L-7.6-2.5Z" fill="${K}"/>${[0,72,144,216,288].map(t=>`<g transform="rotate(${t})"><path d="M0-8V-15" stroke="${K}" stroke-width="1.5"/><path d="M-6-18.5L0-14L6-18.5Q0-21-6-18.5Z" fill="${K}"/></g>`).join('')}</g>`;
+const field=box(0,62,160,48,G)+box(0,62,160,14,'#258a45');
+const netL=(c,w)=>{let s='';for(let x=32;x<132;x+=10)s+=ln(`M${x} 24V86`,c,w);for(let y=32;y<86;y+=9)s+=ln(`M27 ${y}H133`,c,w);return s};
+const goal=h=>field+(h=='net'?box(26,22,108,65,'#ffd52e88'):'')+netL(h=='net'?'#8a6a00':'#ffffffb0',h=='net'?2:1.2)
+ +ln('M26 88V21M134 88V21',h=='post'?Y:W,h=='post'?10:6)+(h=='post'?ln('M26 88V21M134 88V21',K,1,'opacity="0"'):'')+ln('M26 21H134',h=='bar'?Y:W,h=='bar'?11:6)
+ +(h=='bar'?ln('M80 2V9M75 6L80 11L85 6',R,4):'')+(h=='post'?ln('M4 55H14M10 50L15 55L10 60M156 55H146M150 50L145 55L150 60',R,4):'');
+// flat pitch seen from above
+const top=(i,z)=>box(0,0,160,110,G)+[0,2,4,6].map(n=>box(n*23,0,23,110,'#258a45')).join('')+(z||'')
+ +`<g fill="none" stroke="#fff" stroke-width="2"><rect x="8" y="8" width="144" height="94"/><path d="M80 8V102M8 31H31V79H8M152 31H129V79H152"/><circle cx="80" cy="55" r="15"/></g>`+box(3,44,5,22,W)+box(152,44,5,22,W)+(i||'');
+const zone=x=>box(x,8,48,94,'#ffd52ecc');
+const arrow=ln('M60 104H100M94 99L100 104L94 109',W,3);
+const seats=box(0,0,160,110,'#3d6fa5');
+const stripes=ln('M-4-64V-31M4-64V-31',W,2);
+const A={
+field:top(),
+corner:box(0,0,160,110,G)+box(0,0,160,110,'#258a45')+`<path d="M28 82V22A60 60 0 0 1 88 82Z" fill="${Y}"/>`+ln('M28 0V82H160',W,6)+ln('M28 22A60 60 0 0 1 88 82',W,5)+ball(46,64,11),
+flag:field+ln('M60 100V16',W,5)+`<path d="M62 14Q88 8 118 30Q90 42 62 48Z" fill="${R}"/><path d="M62 33Q88 30 118 30Q90 42 62 48Z" fill="#0002"/>`+ln('M0 101H160',W,3),
+spot:box(0,0,160,110,G)+box(0,0,160,40,'#258a45')+ln('M14 0V86H146V0M48 0V30H112V0',W,4)+ln('M58 86Q80 108 102 86',W,4)+dot(80,58,15,Y)+dot(80,58,6,W,`stroke="${K}"`)+ln('M128 58H104M111 51L104 58L111 65',R,5),
+ball:field+`<ellipse cx="80" cy="96" rx="36" ry="6" fill="#0003"/>`+ball(80,58,38),
+bar:goal('bar'),post:goal('post'),net:goal('net')+ball(104,62,10),
+keeper:field+netL('#ffffffb0',1.2)+ln('M26 88V21H134V88',W,5)+man(80,98,.95,{c:'#ff8a1f',p:K,s:'#ff8a1f',a:'wide',x:dot(-34,-62,6,'#2b6fd6')+dot(34,-62,6,'#2b6fd6')}),
+def:top(man(32,92,.84,{...red,a:'cross',k:S2,h:K})+arrow,zone(8)),
+mid:top(man(80,92,.84,{...red,a:'wide'})+arrow,zone(56)),
+fwd:top(man(124,92,.84,{...red,a:'down',kick:1,h:'#7a4a1c'})+ball(152,80,6)+arrow,zone(104)),
+subs:box(0,70,160,40,G)+box(8,12,144,62,'#2b3d55','rx="8"')+[32,64,96,128].map((x,i)=>{const k=i%2?S2:S;return box(x-13,40,26,38,'#90a4bd','rx="4"')+`<path d="M${x-10} 46Q${x} 42 ${x+10} 46V74H${x-10}Z" fill="${Y}"/>`+ln(`M${x-5} 74V94M${x+5} 74V94`,k,6)+ln(`M${x-5} 96H${x-8}M${x+5} 96H${x+8}`,K,5)+dot(x,34,8,k)+`<path d="M${x-8} 33Q${x-7} 25 ${x} 25Q${x+8} 25 ${x+8} 33Q${x} 29 ${x-8} 33Z" fill="${K}"/>`}).join(''),
+mgr:field+ln('M0 84H160M20 84V104H140V84',W,2)+man(74,102,1.02,{c:'#2b3447',p:'#2b3447',long:1,a:'point',h:'#9a9a9a',x:`<path d="M-5-63L0-52L5-63Z" fill="#fff"/>`+ln('M0-61V-46',R,3)}),
+ref:field+man(80,104,1,{c:K,p:K,s:K,a:'card',k:S,x:box(11,-102,14,19,Y,'rx="1" stroke="#a88400"')+ln('M-6-62L0-50L6-62',W,1.5)+dot(0,-48,3,W)}),
+lines:field+ln('M0 84H160',W,4)+man(66,105,.96,{c:K,p:K,s:K,a:'card',k:S2,h:K,x:ln('M18-82V-108',W,3)+`<path d="M19-108H45V-90H19Z" fill="${Y}"/><path d="M19-108H32V-99H19ZM32-99H45V-90H32Z" fill="${R}"/>`}),
+sec:seats+[18,48,112,142].map((x,i)=>dot(x,34,9,i%2?S:S2)+`<path d="M${x-13} 70Q${x-12} 44 ${x} 44Q${x+12} 44 ${x+13} 70Z" fill="${R}"/>`).join('')+box(0,62,160,48,'#9aa7b3')+man(80,105,1.06,{c:Y,p:K,long:1,a:'cross',h:K,x:box(-13,-41,26,4,'#9aa')+ln('M9-77Q13-74 9-69',K,2)}),
+fans:seats+[[20,48],[60,42],[100,48],[140,42],[40,84],[80,80],[120,84]].map(([x,y],i)=>{const k=i%3?S:S2;return ln(`M${x-9} ${y+14}L${x-15} ${y-12}M${x+9} ${y+14}L${x+15} ${y-12}`,k,5)+`<path d="M${x-13} ${y+32}V${y+18}Q${x} ${y+6} ${x+13} ${y+18}V${y+32}Z" fill="${i%2?W:R}"/>`+dot(x,y,9,k)+`<path d="M${x-9} ${y-1}Q${x-8} ${y-10} ${x} ${y-10}Q${x+8} ${y-10} ${x+9} ${y-1}Q${x} ${y-5} ${x-9} ${y-1}Z" fill="${i%2?K:'#7a4a1c'}"/>`+ln(`M${x-3.5} ${y+3}Q${x} ${y+7} ${x+3.5} ${y+3}`,K,1.5)}).join('')+ln('M52 12H108',W,13)+ln('M52 12H64M76 12H88M100 12H108',R,13,'stroke-linecap="butt"'),
+mascot:field+`<ellipse cx="80" cy="102" rx="34" ry="5" fill="#0003"/>`+ln('M68 84V98M92 84V98','#3b7fd9',13)+ln('M58 66L36 50M102 66L124 46','#3b7fd9',12)+`<path d="M56 60Q80 50 104 60L106 90H54Z" fill="${R}"/>`+`<circle cx="57" cy="14" r="10" fill="#3b7fd9"/><circle cx="103" cy="14" r="10" fill="#3b7fd9"/><circle cx="57" cy="14" r="5" fill="#ffc4cf"/><circle cx="103" cy="14" r="5" fill="#ffc4cf"/>`+`<ellipse cx="80" cy="34" rx="32" ry="28" fill="#3b7fd9"/><ellipse cx="80" cy="44" rx="17" ry="12" fill="#dcecff"/>`+dot(68,28,5,W)+dot(92,28,5,W)+dot(69,28,2.6,K)+dot(91,28,2.6,K)+`<ellipse cx="80" cy="39" rx="5" ry="3.5" fill="${K}"/>`+ln('M71 46Q80 54 89 46',K,2.5)
+};
+const D=[ // id, word, spoken, Hebrew, simple English, set
+['field','field (US) / pitch (UK)','field, or pitch','מגרש','The big green area where the game is played',0],
+['corner','corner','corner','קרן (פינת המגרש)','The place where two lines of the field meet',0],
+['flag','flag','flag','דגל','A small piece of cloth on a stick',0],
+['spot','penalty spot','penalty spot','נקודת הפנדל','The point where you put the ball for a penalty kick',0],
+['ball','ball','ball','כדור','The round thing that players kick',1],
+['bar','bar','bar','משקוף','The top part of the goal',1],
+['post','goalpost','goalpost','עמוד השער','A side part of the goal, standing up',1],
+['net','net','net','רשת','It is full of holes and catches the ball in the goal',1],
+['keeper','goalkeeper','goalkeeper','שוער','The player who can use their hands to stop the ball',2],
+['def','defender','defender','שחקן הגנה','A player who stops the other team near their own goal',2],
+['mid','midfielder','midfielder','קשר','A player in the middle of the field',2],
+['fwd','forward (US) / striker (UK)','forward, or striker','חלוץ','A player whose main job is to score goals',2],
+['subs','substitutes','substitutes','שחקנים מחליפים','Players who wait on the bench to enter the game',2],
+['mgr','manager','manager','מאמן','The person who leads the team and picks the players',3],
+['ref','referee','referee','שופט','The person who controls the game and shows cards',3],
+['lines','linesman','linesman','קוון','The person with a flag who helps the referee',3],
+['sec','security (US) / steward (UK)','security, or steward','סדרן','A person who keeps everyone in the stadium safe',3],
+['fans','fans','fans','אוהדים','People who love a team and cheer for it',3],
+['mascot','mascot','mascot','קמע (בובת הקבוצה)','A person in a funny costume who brings the team luck',3]
+].map(([id,w,s,he,en,g])=>({id,w,s,he,en,g}));
+const by=Object.fromEntries(D.map(d=>[d.id,d]));
+const SETS=['The field','The goal','Players','People','All 19'],MODES=[['he','Hebrew'],['en','Simple English'],['word','English word']];
+const pic=d=>`<svg viewBox="0 0 160 110" aria-hidden="true">${A[d.id]}</svg>`;
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let st={set:0,mode:'he',sound:true,pages:[],pg:0,L:[],M:[],done:[],missed:[],miss:0,total:0,over:false},sel=null,timer=0;
+try{const s=JSON.parse(localStorage.getItem('soccer-match')||'{}');if(SETS[s.set])st.set=s.set;if(MODES.some(m=>m[0]==s.mode))st.mode=s.mode;if(s.sound===false)st.sound=false}catch(e){}
+const save=()=>{try{localStorage.setItem('soccer-match',JSON.stringify({set:st.set,mode:st.mode,sound:st.sound}))}catch(e){}};
+const canTalk='speechSynthesis' in window;
+const talk=d=>{if(!st.sound||!canTalk)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(d.s);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const say=t=>$('say').textContent=t;
+const hint=()=>say(st.mode=='word'?'Tap a picture, then tap its word.':'Tap a picture, then tap its meaning.');
+function start(ids){clearTimeout(timer);ids=mix(ids);const n=Math.ceil(ids.length/6),z=Math.ceil(ids.length/n);
+ st.pages=[];for(let i=0;i<ids.length;i+=z)st.pages.push(ids.slice(i,i+z));
+ Object.assign(st,{pg:0,done:[],missed:[],miss:0,total:ids.length,over:false});deal();hint();draw()}
+function deal(){st.L=st.pages[st.pg];do st.M=mix(st.L);while(st.L.length>1&&st.M.every((x,i)=>x==st.L[i]));sel=null}
+const setIds=()=>D.filter(d=>st.set==4||d.g==st.set).map(d=>d.id);
+function bars(){
+ $('sets').innerHTML=SETS.map((s,i)=>`<button id="set-${i}" data-set="${i}" aria-pressed="${i==st.set}">${s}</button>`).join('');
+ $('modes').innerHTML=MODES.map(([k,s])=>`<button id="mode-${k}" data-mode="${k}" aria-pressed="${k==st.mode}">${s}</button>`).join('')+(canTalk?`<button id="sound" aria-pressed="${st.sound}">Sound</button>`:'')}
+function draw(){bars();
+ $('goals').textContent=st.done.length+'/'+st.total;$('miss').textContent=st.miss;
+ $('play').hidden=st.over;$('end').hidden=!st.over;
+ if(st.over)return finish();
+ const m=st.mode;
+ $('play').innerHTML=st.L.map((id,i)=>{const d=by[id],e=by[st.M[i]],o=st.done.includes(id),q=st.done.includes(e.id),cap=m!='word'||o?d.w:'?';
+  return `<button class="c p${o?' ok':''}" data-k="p" data-id="${id}" ${o?'aria-disabled="true"':''} aria-pressed="false" aria-label="${cap=='?'?'Picture '+(i+1):'Picture: '+d.w}">${pic(d)}<span>${cap}</span></button>`
+  +`<button class="c m ${m}${q?' ok':''}" data-k="m" data-id="${e.id}" ${q?'aria-disabled="true"':''} aria-pressed="false" ${m=='he'?'lang="he" dir="rtl"':''}>${m=='word'?e.w:e[m]}</button>`}).join('')+'<svg id="chalk" aria-hidden="true"></svg>';
+ chalk()}
+function chalk(){const v=$('chalk');if(!v)return;const r=$('play').getBoundingClientRect();
+ v.innerHTML=st.L.filter(i=>st.done.includes(i)).map(i=>{const a=$('play').querySelector(`.p[data-id=${i}]`).getBoundingClientRect(),b=$('play').querySelector(`.m[data-id=${i}]`).getBoundingClientRect();
+  const x=a.right-r.left,y=a.top+a.height/2-r.top,X=b.left-r.left,Z=b.top+b.height/2-r.top;
+  return ln(`M${x} ${y}L${X} ${Z}`,W,4)+ball(X-4,Z,10)}).join('')}
+function finish(){const left=st.missed.map(i=>by[i]),n=st.total-left.length,nx=(st.set+1)%5;
+ $('end').innerHTML=`<h2>Full time!</h2><p>${n} of ${st.total} right on the first try.${left.length?' Look again at: '+left.map(d=>`<b>${d.w}</b> <bdi lang="he">${d.he}</bdi>`).join(', ')+'.':' No misses. Great game!'}</p><div class="go">${left.length?'<button id="again-missed">Practice missed words</button>':''}<button id="next">Next: ${SETS[nx]}</button><button id="again">Play again</button></div>`}
+function tap(b){const k=b.dataset.k,id=b.dataset.id;if(st.done.includes(id))return k=='p'?talk(by[id]):0;
+ const clear=()=>$('play').querySelectorAll('[aria-pressed=true]').forEach(e=>e.setAttribute('aria-pressed','false'));
+ if(!sel||sel.k==k){const same=sel&&sel.id==id;clear();sel=same?null:{k,id};if(sel){b.setAttribute('aria-pressed','true');if(k=='p'&&st.mode!='word')talk(by[id])}return}
+ const pid=k=='p'?id:sel.id,mid=k=='m'?id:sel.id;clear();sel=null;
+ if(pid==mid){const d=by[id];st.done.push(id);draw();say('Goal! '+d.w);talk(d);$('play').querySelector(`.${k}[data-id=${id}]`).focus({preventScroll:true});
+  if(st.L.every(i=>st.done.includes(i)))timer=setTimeout(advance,1500)}
+ else{st.miss++;if(!st.missed.includes(pid))st.missed.push(pid);$('miss').textContent=st.miss;say('Not a match. Try again.');
+  [`.p[data-id=${pid}]`,`.m[data-id=${mid}]`].forEach(q=>{const e=$('play').querySelector(q);e.classList.add('bad');setTimeout(()=>e.classList.remove('bad'),600)})}}
+function advance(){if(st.pg<st.pages.length-1){st.pg++;deal();hint()}else{st.over=true;say('')}draw()}
+$('play').addEventListener('click',e=>{const b=e.target.closest('.c');if(b)tap(b)});
+$('sets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.set=+b.dataset.set;save();start(setIds());$(b.id).focus()});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='sound'){st.sound=!st.sound;if(!st.sound)speechSynthesis.cancel();bars()}else{st.mode=b.dataset.mode;start(setIds())}save();$(b.id).focus()});
+$('end').addEventListener('click',e=>{const i=e.target.id;if(i=='again')start(setIds());if(i=='again-missed')start(st.missed);if(i=='next'){st.set=(st.set+1)%5;save();start(setIds())}});
+$('list').innerHTML=D.map(d=>`<article>${pic(d)}<div><b>${d.w}</b><i lang="he" dir="rtl">${d.he}</i>${d.en}</div></article>`).join('');
+const ro=new ResizeObserver(chalk);ro.observe($('play'));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));
+const boot=d=>{if(d?.st?.pages?.length){st=d.st;draw();if(!st.over&&st.L.every(i=>st.done.includes(i)))timer=setTimeout(advance,800)}else start(setIds())};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
